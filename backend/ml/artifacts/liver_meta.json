@@ -1,0 +1,194 @@
+{
+  "disease": "liver",
+  "display_name": "Liver Disease",
+  "best_model": "random_forest",
+  "calibration_method": "sigmoid",
+  "dataset_rows": 583,
+  "train_rows": 466,
+  "test_rows": 117,
+  "positive_rate": 0.7136,
+  "thresholds": {
+    "low_max": 0.33,
+    "moderate_max": 0.66
+  },
+  "required_features": [
+    "age",
+    "sex",
+    "total_bilirubin",
+    "direct_bilirubin",
+    "alkaline_phosphatase",
+    "sgpt",
+    "sgot",
+    "total_proteins",
+    "albumin"
+  ],
+  "optional_features": [
+    "ag_ratio"
+  ],
+  "features": [
+    {
+      "name": "age",
+      "display_name": "Age",
+      "unit": "years",
+      "normal_range": "Adult screening",
+      "required": true,
+      "description": "Patient age in years.",
+      "train_median": 45.0,
+      "min_valid": 1,
+      "max_valid": 120
+    },
+    {
+      "name": "sex",
+      "display_name": "Biological Sex",
+      "unit": "1=Male, 0=Female",
+      "normal_range": "0 or 1",
+      "required": true,
+      "description": "Biological sex assigned for clinical reference.",
+      "train_median": 1.0,
+      "min_valid": 0,
+      "max_valid": 1
+    },
+    {
+      "name": "total_bilirubin",
+      "display_name": "Total Bilirubin",
+      "unit": "mg/dL",
+      "normal_range": "0.2 - 1.2 mg/dL",
+      "required": true,
+      "description": "Yellowish pigment processed by the liver.",
+      "train_median": 1.0,
+      "min_valid": 0,
+      "max_valid": 100
+    },
+    {
+      "name": "direct_bilirubin",
+      "display_name": "Direct Bilirubin",
+      "unit": "mg/dL",
+      "normal_range": "0.0 - 0.3 mg/dL",
+      "required": true,
+      "description": "Bilirubin already processed by liver cells.",
+      "train_median": 0.3,
+      "min_valid": 0,
+      "max_valid": 50
+    },
+    {
+      "name": "alkaline_phosphatase",
+      "display_name": "Alkaline Phosphatase (ALP)",
+      "unit": "U/L",
+      "normal_range": "44 - 147 U/L",
+      "required": true,
+      "description": "Enzyme linked to liver bile ducts and bone health.",
+      "train_median": 208.5,
+      "min_valid": 10,
+      "max_valid": 3000
+    },
+    {
+      "name": "sgpt",
+      "display_name": "SGPT / ALT",
+      "unit": "U/L",
+      "normal_range": "7 - 56 U/L",
+      "required": true,
+      "description": "Enzyme released when liver cells are stressed.",
+      "train_median": 35.0,
+      "min_valid": 1,
+      "max_valid": 3000
+    },
+    {
+      "name": "sgot",
+      "display_name": "SGOT / AST",
+      "unit": "U/L",
+      "normal_range": "10 - 40 U/L",
+      "required": true,
+      "description": "Enzyme found in liver and muscle tissue.",
+      "train_median": 41.0,
+      "min_valid": 1,
+      "max_valid": 6000
+    },
+    {
+      "name": "total_proteins",
+      "display_name": "Total Proteins",
+      "unit": "g/dL",
+      "normal_range": "6.0 - 8.3 g/dL",
+      "required": true,
+      "description": "Combined albumin and globulin protein levels in blood.",
+      "train_median": 6.55,
+      "min_valid": 1,
+      "max_valid": 15
+    },
+    {
+      "name": "albumin",
+      "display_name": "Serum Albumin",
+      "unit": "g/dL",
+      "normal_range": "3.5 - 5.0 g/dL",
+      "required": true,
+      "description": "Main protein produced by the liver.",
+      "train_median": 3.1,
+      "min_valid": 0.5,
+      "max_valid": 8
+    },
+    {
+      "name": "ag_ratio",
+      "display_name": "Albumin / Globulin Ratio",
+      "unit": "ratio",
+      "normal_range": "1.0 - 2.1",
+      "required": false,
+      "description": "Balance of albumin to globulin proteins.",
+      "train_median": 0.955,
+      "min_valid": 0.1,
+      "max_valid": 5
+    }
+  ],
+  "metrics": {
+    "best_test": {
+      "accuracy": 0.7094,
+      "precision": 0.7207,
+      "recall": 0.9639,
+      "f1": 0.8247,
+      "roc_auc": 0.8182,
+      "cv_roc_auc": 0.7157,
+      "cv_recall": 0.6099
+    },
+    "all_models": [
+      {
+        "model": "logistic_regression",
+        "cv_roc_auc": 0.7163,
+        "cv_recall": 0.5678,
+        "cv_f1": 0.6857,
+        "cv_accuracy": 0.6309,
+        "selection_score": 0.6569,
+        "accuracy": 0.7009,
+        "precision": 0.7143,
+        "recall": 0.9639,
+        "f1": 0.8205,
+        "roc_auc": 0.8285
+      },
+      {
+        "model": "random_forest",
+        "cv_roc_auc": 0.7157,
+        "cv_recall": 0.6099,
+        "cv_f1": 0.7015,
+        "cv_accuracy": 0.6309,
+        "selection_score": 0.6734,
+        "accuracy": 0.7094,
+        "precision": 0.7207,
+        "recall": 0.9639,
+        "f1": 0.8247,
+        "roc_auc": 0.8182
+      },
+      {
+        "model": "xgboost",
+        "cv_roc_auc": 0.7187,
+        "cv_recall": 0.5619,
+        "cv_f1": 0.6704,
+        "cv_accuracy": 0.6094,
+        "selection_score": 0.656,
+        "accuracy": 0.7179,
+        "precision": 0.7232,
+        "recall": 0.9759,
+        "f1": 0.8308,
+        "roc_auc": 0.8012
+      }
+    ]
+  },
+  "trained_at": "2026-12-09T12:29:38.049629+00:00",
+  "disclaimer": "This is a screening aid, not a diagnosis."
+}

@@ -1,0 +1,146 @@
+{
+  "disease": "diabetes",
+  "display_name": "Diabetes",
+  "best_model": "xgboost",
+  "calibration_method": "sigmoid",
+  "dataset_rows": 768,
+  "train_rows": 614,
+  "test_rows": 154,
+  "positive_rate": 0.349,
+  "thresholds": {
+    "low_max": 0.33,
+    "moderate_max": 0.66
+  },
+  "required_features": [
+    "glucose",
+    "bmi",
+    "blood_pressure",
+    "age"
+  ],
+  "optional_features": [
+    "insulin",
+    "pregnancies"
+  ],
+  "features": [
+    {
+      "name": "glucose",
+      "display_name": "Plasma Glucose",
+      "unit": "mg/dL",
+      "normal_range": "70 - 99 mg/dL (fasting)",
+      "required": true,
+      "description": "Sugar level in your blood.",
+      "train_median": 117.0,
+      "min_valid": 30,
+      "max_valid": 600
+    },
+    {
+      "name": "bmi",
+      "display_name": "Body Mass Index (BMI)",
+      "unit": "kg/m\u00b2",
+      "normal_range": "18.5 - 24.9 kg/m\u00b2",
+      "required": true,
+      "description": "Body weight relative to height.",
+      "train_median": 32.4,
+      "min_valid": 10,
+      "max_valid": 80
+    },
+    {
+      "name": "blood_pressure",
+      "display_name": "Diastolic Blood Pressure",
+      "unit": "mmHg",
+      "normal_range": "60 - 80 mmHg",
+      "required": true,
+      "description": "Lower blood pressure number when the heart rests.",
+      "train_median": 72.0,
+      "min_valid": 30,
+      "max_valid": 160
+    },
+    {
+      "name": "age",
+      "display_name": "Age",
+      "unit": "years",
+      "normal_range": "Adult screening (21+)",
+      "required": true,
+      "description": "Patient age in years.",
+      "train_median": 29.0,
+      "min_valid": 1,
+      "max_valid": 120
+    },
+    {
+      "name": "insulin",
+      "display_name": "Serum Insulin",
+      "unit": "\u00b5U/mL",
+      "normal_range": "2 - 25 \u00b5U/mL (fasting)",
+      "required": false,
+      "description": "Hormone that helps cells absorb sugar from blood.",
+      "train_median": 125.0,
+      "min_valid": 0,
+      "max_valid": 1000
+    },
+    {
+      "name": "pregnancies",
+      "display_name": "Pregnancies",
+      "unit": "count",
+      "normal_range": "0 - 17 (optional)",
+      "required": false,
+      "description": "Number of pregnancies (leave blank or 0 if not applicable).",
+      "train_median": 3.0,
+      "min_valid": 0,
+      "max_valid": 20
+    }
+  ],
+  "metrics": {
+    "best_test": {
+      "accuracy": 0.7857,
+      "precision": 0.6981,
+      "recall": 0.6852,
+      "f1": 0.6916,
+      "roc_auc": 0.8307,
+      "cv_roc_auc": 0.8163,
+      "cv_recall": 0.7852
+    },
+    "all_models": [
+      {
+        "model": "logistic_regression",
+        "cv_roc_auc": 0.8395,
+        "cv_recall": 0.7105,
+        "cv_f1": 0.6645,
+        "cv_accuracy": 0.7508,
+        "selection_score": 0.7879,
+        "accuracy": 0.7013,
+        "precision": 0.58,
+        "recall": 0.537,
+        "f1": 0.5577,
+        "roc_auc": 0.8019
+      },
+      {
+        "model": "random_forest",
+        "cv_roc_auc": 0.8294,
+        "cv_recall": 0.7475,
+        "cv_f1": 0.6921,
+        "cv_accuracy": 0.7671,
+        "selection_score": 0.7966,
+        "accuracy": 0.7662,
+        "precision": 0.6607,
+        "recall": 0.6852,
+        "f1": 0.6727,
+        "roc_auc": 0.8261
+      },
+      {
+        "model": "xgboost",
+        "cv_roc_auc": 0.8163,
+        "cv_recall": 0.7852,
+        "cv_f1": 0.6656,
+        "cv_accuracy": 0.7247,
+        "selection_score": 0.8038,
+        "accuracy": 0.7857,
+        "precision": 0.6981,
+        "recall": 0.6852,
+        "f1": 0.6916,
+        "roc_auc": 0.8307
+      }
+    ]
+  },
+  "trained_at": "2026-12-09T12:29:29.532474+00:00",
+  "disclaimer": "This is a screening aid, not a diagnosis."
+}

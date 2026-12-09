@@ -1,0 +1,170 @@
+{
+  "disease": "heart",
+  "display_name": "Heart Disease",
+  "best_model": "logistic_regression",
+  "calibration_method": "sigmoid",
+  "dataset_rows": 303,
+  "train_rows": 242,
+  "test_rows": 61,
+  "positive_rate": 0.4587,
+  "thresholds": {
+    "low_max": 0.33,
+    "moderate_max": 0.66
+  },
+  "required_features": [
+    "age",
+    "sex",
+    "resting_bp",
+    "cholesterol",
+    "fasting_blood_sugar",
+    "chest_pain_type",
+    "exercise_angina"
+  ],
+  "optional_features": [
+    "max_heart_rate"
+  ],
+  "features": [
+    {
+      "name": "age",
+      "display_name": "Age",
+      "unit": "years",
+      "normal_range": "Adult screening",
+      "required": true,
+      "description": "Patient age in years.",
+      "train_median": 56.0,
+      "min_valid": 1,
+      "max_valid": 120
+    },
+    {
+      "name": "sex",
+      "display_name": "Biological Sex",
+      "unit": "1=Male, 0=Female",
+      "normal_range": "0 or 1",
+      "required": true,
+      "description": "Biological sex assigned for clinical reference.",
+      "train_median": 1.0,
+      "min_valid": 0,
+      "max_valid": 1
+    },
+    {
+      "name": "resting_bp",
+      "display_name": "Resting Systolic Blood Pressure",
+      "unit": "mmHg",
+      "normal_range": "90 - 120 mmHg",
+      "required": true,
+      "description": "Upper blood pressure number at rest.",
+      "train_median": 130.0,
+      "min_valid": 60,
+      "max_valid": 250
+    },
+    {
+      "name": "cholesterol",
+      "display_name": "Total Cholesterol",
+      "unit": "mg/dL",
+      "normal_range": "< 200 mg/dL",
+      "required": true,
+      "description": "Total cholesterol measured in a lipid profile.",
+      "train_median": 244.5,
+      "min_valid": 80,
+      "max_valid": 650
+    },
+    {
+      "name": "fasting_blood_sugar",
+      "display_name": "Fasting Blood Sugar > 120 mg/dL",
+      "unit": "1=Yes, 0=No",
+      "normal_range": "0 (<= 120 mg/dL)",
+      "required": true,
+      "description": "Whether fasting glucose exceeds 120 mg/dL.",
+      "train_median": 0.0,
+      "min_valid": 0,
+      "max_valid": 1
+    },
+    {
+      "name": "chest_pain_type",
+      "display_name": "Chest Pain Type",
+      "unit": "0-3 scale",
+      "normal_range": "0=Typical, 1=Atypical, 2=Non-anginal, 3=None",
+      "required": true,
+      "description": "Type of chest discomfort reported by the user.",
+      "train_median": 2.0,
+      "min_valid": 0,
+      "max_valid": 3
+    },
+    {
+      "name": "exercise_angina",
+      "display_name": "Exercise-Induced Chest Pain",
+      "unit": "1=Yes, 0=No",
+      "normal_range": "0 (No)",
+      "required": true,
+      "description": "Chest discomfort triggered by physical exertion.",
+      "train_median": 0.0,
+      "min_valid": 0,
+      "max_valid": 1
+    },
+    {
+      "name": "max_heart_rate",
+      "display_name": "Max Heart Rate Achieved",
+      "unit": "bpm",
+      "normal_range": "100 - 180 bpm (optional)",
+      "required": false,
+      "description": "Highest heart rate reached during exertion.",
+      "train_median": 153.5,
+      "min_valid": 50,
+      "max_valid": 230
+    }
+  ],
+  "metrics": {
+    "best_test": {
+      "accuracy": 0.8361,
+      "precision": 0.8462,
+      "recall": 0.7857,
+      "f1": 0.8148,
+      "roc_auc": 0.9145,
+      "cv_roc_auc": 0.8338,
+      "cv_recall": 0.7561
+    },
+    "all_models": [
+      {
+        "model": "logistic_regression",
+        "cv_roc_auc": 0.8338,
+        "cv_recall": 0.7561,
+        "cv_f1": 0.7502,
+        "cv_accuracy": 0.7727,
+        "selection_score": 0.8027,
+        "accuracy": 0.8361,
+        "precision": 0.8462,
+        "recall": 0.7857,
+        "f1": 0.8148,
+        "roc_auc": 0.9145
+      },
+      {
+        "model": "random_forest",
+        "cv_roc_auc": 0.8344,
+        "cv_recall": 0.747,
+        "cv_f1": 0.7401,
+        "cv_accuracy": 0.7644,
+        "selection_score": 0.7995,
+        "accuracy": 0.8689,
+        "precision": 0.8333,
+        "recall": 0.8929,
+        "f1": 0.8621,
+        "roc_auc": 0.9318
+      },
+      {
+        "model": "xgboost",
+        "cv_roc_auc": 0.7977,
+        "cv_recall": 0.7202,
+        "cv_f1": 0.7221,
+        "cv_accuracy": 0.7478,
+        "selection_score": 0.7667,
+        "accuracy": 0.8361,
+        "precision": 0.8,
+        "recall": 0.8571,
+        "f1": 0.8276,
+        "roc_auc": 0.8983
+      }
+    ]
+  },
+  "trained_at": "2026-12-09T12:29:31.888931+00:00",
+  "disclaimer": "This is a screening aid, not a diagnosis."
+}
