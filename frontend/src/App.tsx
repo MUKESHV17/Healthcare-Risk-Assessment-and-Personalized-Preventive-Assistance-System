@@ -4,10 +4,12 @@ import { ProtectedRoute } from "@/components/layout/ProtectedRoute";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { ToastProvider } from "@/contexts/ToastContext";
+import { AssessmentResultsPage } from "@/pages/AssessmentResultsPage";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { FeaturePlaceholderPage } from "@/pages/FeaturePlaceholderPage";
 import { LandingPage } from "@/pages/LandingPage";
 import { LoginPage } from "@/pages/LoginPage";
+import { NewAssessmentPage } from "@/pages/NewAssessmentPage";
 import { RegisterPage } from "@/pages/RegisterPage";
 
 export function App() {
@@ -33,10 +35,7 @@ export function App() {
                 path="/new-assessment"
                 element={
                   <ProtectedRoute>
-                    <FeaturePlaceholderPage
-                      title="New Lab Screening"
-                      description="Upload a lab report (PDF/image) with OCR or enter biomarkers manually."
-                    />
+                    <NewAssessmentPage />
                   </ProtectedRoute>
                 }
               />
@@ -44,10 +43,7 @@ export function App() {
                 path="/assessments/:id"
                 element={
                   <ProtectedRoute>
-                    <FeaturePlaceholderPage
-                      title="Assessment Details & Preventive Plan"
-                      description="View your 4-disease gauges, SHAP explanations, Indian diet plan, and PDF export."
-                    />
+                    <AssessmentResultsPage />
                   </ProtectedRoute>
                 }
               />
@@ -88,10 +84,7 @@ export function App() {
                 path="/whatif"
                 element={
                   <ProtectedRoute>
-                    <FeaturePlaceholderPage
-                      title="Interactive What-If Simulator"
-                      description="Adjust biomarkers with sliders to preview real-time risk impact."
-                    />
+                    <AssessmentResultsPage defaultTab="whatif" useLatestIfNoId />
                   </ProtectedRoute>
                 }
               />
