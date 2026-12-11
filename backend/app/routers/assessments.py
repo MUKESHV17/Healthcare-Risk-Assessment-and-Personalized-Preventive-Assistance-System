@@ -23,7 +23,7 @@ from app.schemas.assessment import (
 )
 from app.services.audit import log_audit_event
 from app.services.ml_service import SUPPORTED_DISEASES, predict_all
-from app.services.recommendation import generate_preventive_plan
+from app.services.recommendation import generate_preventive_plan, run_what_if
 
 router = APIRouter(
     prefix="/assessments",
@@ -110,6 +110,12 @@ def predict_and_save(
         verified_dict,
         lifestyle_dict,
         language=current_user.language,
+        user_profile={
+            "age": current_user.age,
+            "gender": current_user.gender,
+            "height_cm": current_user.height_cm,
+            "weight_kg": current_user.weight_kg,
+        },
     )
 
     assessment = Assessment(
@@ -154,51 +160,22 @@ def simulate_what_if(
     """Re-run ML inference with overridden biomarkers without persisting a new record."""
     base = _get_owned_assessment(db, payload.assessment_id, current_user.id)
 
-    merged_features = dict(base.verified_values)
-    merged_features.update(payload.modified_values.to_feature_dict())
+    whatif_out = run_what_if(
+        base.verified_values,
+        payload.modified_values.to_feature_dict(),
+        base_predictions=base.results,
+    )
 
-    simulated_results = predict_all(merged_features)
-    base_predictions = base.results.get("predictions", {})
-
-    disease_deltas: dict[str, WhatIfDiseaseDelta] = {}
-    for disease, new_pred in simulated_results["predictions"].items():
-        base_pred = base_predictions.get(disease)
-        if base_pred is not None:
-            base_prob = float(base_pred["probability"])
-            new_prob = float(new_pred["probability"])
-            delta_prob = round(new_prob - base_prob, 4)
-            delta_pct = round((new_prob - base_prob) * 100.0, 1)
-            status_label = _classify_delta(base_prob, new_prob)
-            disease_deltas[disease] = WhatIfDiseaseDelta(
-                disease=disease,
-                display_name=new_pred["display_name"],
-                baseline_probability=base_prob,
-                baseline_percentage=float(base_pred["percentage"]),
-                baseline_level=base_pred["level"],
-                new_probability=new_prob,
-                new_percentage=float(new_pred["percentage"]),
-                new_level=new_pred["level"],
-                delta_probability=delta_prob,
-                delta_percentage=delta_pct,
-                status=status_label,  # type: ignore[arg-type]
-                top_factors=new_pred["top_factors"],
-            )
-        else:
-            disease_deltas[disease] = WhatIfDiseaseDelta(
-                disease=disease,
-                display_name=new_pred["display_name"],
-                new_probability=float(new_pred["probability"]),
-                new_percentage=float(new_pred["percentage"]),
-                new_level=new_pred["level"],
-                status="new",
-                top_factors=new_pred["top_factors"],
-            )
+    disease_deltas = {
+        disease: WhatIfDiseaseDelta(**entry)
+        for disease, entry in whatif_out["diseases"].items()
+    }
 
     return WhatIfResponse(
         assessment_id=base.id,
-        simulated_values=merged_features,
+        simulated_values=whatif_out["simulated_values"],
         diseases=disease_deltas,
-        not_predicted=simulated_results["not_predicted"],
+        not_predicted=whatif_out["not_predicted"],
         saved=False,
     )
 

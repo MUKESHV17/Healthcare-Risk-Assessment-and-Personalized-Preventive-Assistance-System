@@ -1,0 +1,321 @@
+{
+  "version": "1.0.0",
+  "disclaimer": {
+    "en": "This is a screening aid, not a diagnosis.",
+    "ta": "இது ஒரு ஆரம்ப சுகாதார பரிசோதனை உதவி மட்டுமே; மருத்துவ நோயறிதல் அல்ல."
+  },
+  "safety": {
+    "high_risk_banner_en": "Consult a doctor promptly. High screening risk means a qualified physician should review your lab report in person.",
+    "high_risk_banner_ta": "உடனடியாக மருத்துவரை அணுகவும். அதிக ஆபத்து காட்டப்பட்டுள்ளதால் தகுதியான மருத்துவரின் நேரடி ஆலோசனை அவசியம்.",
+    "no_prescription_note_en": "MedRisk AI never recommends or prescribes medicines or dosages. Do not start or stop any medication without consulting your doctor.",
+    "no_prescription_note_ta": "MedRisk AI எந்த மருந்துகளையும் அளவுகளையும் பரிந்துரைக்காது. மருத்துவர் ஆலோசனை இன்றி எந்த மருந்தையும் தொடங்கவோ நிறுத்தவோ வேண்டாம்."
+  },
+  "factor_explanations": {
+    "glucose": {
+      "label_en": "blood sugar (glucose)",
+      "label_ta": "இரத்த சர்க்கரை அளவு",
+      "high_en": "your blood sugar is higher than the healthy fasting range (70–99 mg/dL)",
+      "high_ta": "உங்கள் இரத்த சர்க்கரை அளவு இயல்பான அளவை (70–99 mg/dL) விட அதிகமாக உள்ளது",
+      "normal_en": "your blood sugar is within a healthier range, helping lower risk",
+      "normal_ta": "உங்கள் இரத்த சர்க்கரை அளவு கட்டுப்பாட்டில் உள்ளது"
+    },
+    "bmi": {
+      "label_en": "body weight balance (BMI)",
+      "label_ta": "உடல் நிறை குறியீட்டெண் (BMI)",
+      "high_en": "your BMI is above the ideal range, adding metabolic load",
+      "high_ta": "உங்கள் உடல் எடை (BMI) சற்று அதிகமாக இருப்பதால் உடலில் அழுத்தம் கூடுகிறது",
+      "normal_en": "your BMI is in a balanced range",
+      "normal_ta": "உங்கள் உடல் எடை (BMI) சமநிலையில் உள்ளது"
+    },
+    "blood_pressure": {
+      "label_en": "diastolic blood pressure",
+      "label_ta": "கீழ் இரத்த அழுத்தம்",
+      "high_en": "your lower blood pressure reading is elevated (> 80 mmHg)",
+      "high_ta": "உங்கள் கீழ் இரத்த அழுத்த அளவு (> 80 mmHg) சற்று அதிகமாக உள்ளது",
+      "normal_en": "your diastolic blood pressure is well controlled",
+      "normal_ta": "உங்கள் கீழ் இரத்த அழுத்தம் கட்டுப்பாட்டில் உள்ளது"
+    },
+    "resting_bp": {
+      "label_en": "systolic blood pressure",
+      "label_ta": "மேல் இரத்த அழுத்தம்",
+      "high_en": "your upper blood pressure reading is above 120 mmHg",
+      "high_ta": "உங்கள் மேல் இரத்த அழுத்த அளவு 120 mmHg-க்கு மேல் உள்ளது",
+      "normal_en": "your resting blood pressure is in a healthy range",
+      "normal_ta": "உங்கள் ஓய்வு நேர இரத்த அழுத்தம் சீராக உள்ளது"
+    },
+    "cholesterol": {
+      "label_en": "total cholesterol",
+      "label_ta": "மொத்த கொலஸ்ட்ரால்",
+      "high_en": "your cholesterol level is elevated above 200 mg/dL",
+      "high_ta": "உங்கள் கொலஸ்ட்ரால் அளவு 200 mg/dL-க்கு மேல் உள்ளது",
+      "normal_en": "your cholesterol level helps keep heart risk down",
+      "normal_ta": "உங்கள் கொலஸ்ட்ரால் அளவு இதய ஆபத்தைக் குறைக்க உதவுகிறது"
+    },
+    "serum_creatinine": {
+      "label_en": "serum creatinine (kidney filter marker)",
+      "label_ta": "சீரம் கிரியேட்டினின்",
+      "high_en": "your creatinine is higher than normal (0.6–1.3 mg/dL), showing extra filtration workload on your kidneys",
+      "high_ta": "உங்கள் கிரியேட்டினின் அளவு இயல்பை விட (0.6–1.3 mg/dL) அதிகமாக இருப்பதால் சிறுநீரக வடிகட்டலில் அழுத்தம் தெரிகிறது",
+      "normal_en": "your creatinine is within normal kidney filtration limits",
+      "normal_ta": "உங்கள் கிரியேட்டினின் அளவு இயல்பான சிறுநீரக வடிகட்டல் வரம்பில் உள்ளது"
+    },
+    "blood_urea": {
+      "label_en": "blood urea",
+      "label_ta": "இரத்த யூரியா",
+      "high_en": "your blood urea is elevated above 45 mg/dL",
+      "high_ta": "உங்கள் இரத்த யூரியா அளவு 45 mg/dL-க்கு மேல் உள்ளது",
+      "normal_en": "your blood urea is in a normal range",
+      "normal_ta": "உங்கள் இரத்த யூரியா அளவு இயல்பாக உள்ளது"
+    },
+    "hemoglobin": {
+      "label_en": "hemoglobin",
+      "label_ta": "ஹீமோகுளோபின்",
+      "high_en": "your hemoglobin is lower than the typical range, which often accompanies kidney strain",
+      "high_ta": "உங்கள் ஹீமோகுளோபின் அளவு இயல்பை விட குறைவாக உள்ளது",
+      "normal_en": "your hemoglobin supports healthy oxygen delivery",
+      "normal_ta": "உங்கள் ஹீமோகுளோபின் அளவு ஆரோக்கியமாக உள்ளது"
+    },
+    "potassium": {
+      "label_en": "potassium",
+      "label_ta": "பொட்டாசியம்",
+      "high_en": "your potassium level is near or above the upper limit (5.1 mEq/L)",
+      "high_ta": "உங்கள் பொட்டாசியம் அளவு மேல் வரம்பிற்கு (5.1 mEq/L) அருகில் அல்லது அதிகமாக உள்ளது",
+      "normal_en": "your potassium balance is within normal limits",
+      "normal_ta": "உங்கள் பொட்டாசியம் அளவு சமநிலையில் உள்ளது"
+    },
+    "total_bilirubin": {
+      "label_en": "total bilirubin",
+      "label_ta": "மொத்த பிலிரூபின்",
+      "high_en": "your bilirubin is elevated (> 1.2 mg/dL), indicating slower liver bile clearance",
+      "high_ta": "உங்கள் பிலிரூபின் அளவு (> 1.2 mg/dL) அதிகமாக உள்ளது",
+      "normal_en": "your bilirubin is clearing normally",
+      "normal_ta": "உங்கள் பிலிரூபின் அளவு இயல்பாக உள்ளது"
+    },
+    "direct_bilirubin": {
+      "label_en": "direct bilirubin",
+      "label_ta": "நேரடி பிலிரூபின்",
+      "high_en": "your direct bilirubin is above normal (> 0.3 mg/dL)",
+      "high_ta": "உங்கள் நேரடி பிலிரூபின் அளவு (> 0.3 mg/dL) அதிகமாக உள்ளது",
+      "normal_en": "your direct bilirubin is normal",
+      "normal_ta": "உங்கள் நேரடி பிலிரூபின் அளவு இயல்பாக உள்ளது"
+    },
+    "sgpt": {
+      "label_en": "SGPT / ALT liver enzyme",
+      "label_ta": "SGPT / ALT கல்லீரல் நொதி",
+      "high_en": "your SGPT enzyme is elevated (> 56 U/L), a sign of liver cell stress",
+      "high_ta": "உங்கள் SGPT நொதி அளவு (> 56 U/L) உயர்ந்துள்ளது",
+      "normal_en": "your SGPT enzyme is within normal range",
+      "normal_ta": "உங்கள் SGPT நொதி இயல்பான வரம்பில் உள்ளது"
+    },
+    "sgot": {
+      "label_en": "SGOT / AST liver enzyme",
+      "label_ta": "SGOT / AST கல்லீரல் நொதி",
+      "high_en": "your SGOT enzyme is elevated (> 40 U/L)",
+      "high_ta": "உங்கள் SGOT நொதி அளவு (> 40 U/L) உயர்ந்துள்ளது",
+      "normal_en": "your SGOT enzyme is within normal range",
+      "normal_ta": "உங்கள் SGOT நொதி இயல்பான வரம்பில் உள்ளது"
+    },
+    "alkaline_phosphatase": {
+      "label_en": "alkaline phosphatase (ALP)",
+      "label_ta": "அல்கலைன் பாஸ்பேடேஸ் (ALP)",
+      "high_en": "your alkaline phosphatase level is above 147 U/L",
+      "high_ta": "உங்கள் ALP அளவு 147 U/L-க்கு மேல் உள்ளது",
+      "normal_en": "your alkaline phosphatase is normal",
+      "normal_ta": "உங்கள் ALP அளவு இயல்பாக உள்ளது"
+    },
+    "albumin": {
+      "label_en": "serum albumin",
+      "label_ta": "சீரம் அல்புமின்",
+      "high_en": "your albumin protein level is slightly low, suggesting reduced liver protein reserve",
+      "high_ta": "உங்கள் அல்புமின் புரத அளவு சற்று குறைவாக உள்ளது",
+      "normal_en": "your serum albumin level is healthy",
+      "normal_ta": "உங்கள் அல்புமின் அளவு ஆரோக்கியமாக உள்ளது"
+    }
+  },
+  "disease_rules": {
+    "diabetes": {
+      "display_name_en": "Diabetes",
+      "display_name_ta": "சர்க்கரை நோய்",
+      "specialist_en": "Diabetologist / Endocrinologist",
+      "specialist_ta": "சர்க்கரை நோய் மற்றும் நாளமில்லா சுரப்பி நிபுணர்",
+      "what_to_do": {
+        "Low": {
+          "en": "Keep your blood sugar steady with fiber-rich meals, controlled rice/roti portions, and regular walking.",
+          "ta": "நார்ச்சத்து நிறைந்த உணவு, அளவான அரிசி/சப்பாத்தி மற்றும் தினசரி நடைப்பயிற்சி மூலம் சர்க்கரை அளவைச் சீராக வைத்திருங்கள்."
+        },
+        "Moderate": {
+          "en": "Cut sugary drinks and refined sweets, replace half of white rice with millets (ragi/kambu) or brown rice, and walk 15 minutes after meals.",
+          "ta": "இனிப்பு பானங்களைத் தவிர்த்து, வெள்ளை அரிசியின் பாதியை கேழ்வரகு/கம்பு போன்ற சிறுதானியங்களாக மாற்றி, உணவுக்குப் பின் 15 நிமிடம் நடக்கவும்."
+        },
+        "High": {
+          "en": "Consult a doctor for a confirmatory HbA1c and fasting glucose evaluation. Strictly avoid sweets, fruit juices, and large refined-carb meals.",
+          "ta": "HbA1c மற்றும் வெறும் வயிற்று சர்க்கரை பரிசோதனைக்கு மருத்துவரை அணுகவும். இனிப்புகள், பழச்சாறு மற்றும் அதிக கார்போஹைட்ரேட் உணவுகளைத் தவிர்க்கவும்."
+        }
+      },
+      "retest": {
+        "Low": {"test_en": "Fasting Blood Glucose", "test_ta": "வெறும் வயிற்று இரத்த சர்க்கரை", "when_en": "Once a year", "when_ta": "வருடத்திற்கு ஒருமுறை", "months": 12},
+        "Moderate": {"test_en": "HbA1c & Fasting Glucose", "test_ta": "HbA1c மற்றும் வெறும் வயிற்று சர்க்கரை", "when_en": "In 3 months", "when_ta": "3 மாதங்களில்", "months": 3},
+        "High": {"test_en": "HbA1c & Fasting/Post-meal Glucose", "test_ta": "HbA1c மற்றும் சர்க்கரை முழுப் பரிசோதனை", "when_en": "Within 2–4 weeks with physician review, then every 3 months", "when_ta": "2–4 வாரங்களில் மருத்துவ ஆலோசனையுடன், பின் 3 மாதங்களுக்கு ஒருமுறை", "months": 1}
+      },
+      "warning_signs": {
+        "en": "Extreme thirst, frequent urination, sudden blurry vision, unexplained weight loss, or dizziness.",
+        "ta": "அதிக தாகம், அடிக்கடி சிறுநீர் கழித்தல், திடீர் மங்கலான பார்வை, காரணமின்றி எடை குறைதல் அல்லது மயக்கம்."
+      }
+    },
+    "heart": {
+      "display_name_en": "Heart Disease",
+      "display_name_ta": "இதய நோய்",
+      "specialist_en": "Cardiologist",
+      "specialist_ta": "இதய நோய் நிபுணர் (Cardiologist)",
+      "what_to_do": {
+        "Low": {
+          "en": "Maintain healthy cholesterol and blood pressure with low-salt home meals, nuts, and 150 minutes of weekly activity.",
+          "ta": "குறைந்த உப்பு கொண்ட வீட்டு உணவு, பாதாம்/வால்நட் மற்றும் வாரத்திற்கு 150 நிமிட உடற்பயிற்சி மூலம் இதய ஆரோக்கியத்தைக் காக்கவும்."
+        },
+        "Moderate": {
+          "en": "Reduce deep-fried foods, excess ghee/butter, pickles, and papad; track home blood pressure weekly and prioritize brisk walking.",
+          "ta": "பொரித்த உணவுகள், அதிக நெய், ஊறுகாய் மற்றும் அப்பளத்தைக் குறைத்து, வாரந்தோறும் இரத்த அழுத்தத்தைச் சரிபார்க்கவும்."
+        },
+        "High": {
+          "en": "Consult a cardiologist or physician soon for ECG and lipid evaluation. Avoid tobacco, heavy salty foods, and sudden strenuous exertion until cleared.",
+          "ta": "ECG மற்றும் கொலஸ்ட்ரால் மதிப்பீட்டிற்கு விரைவில் இதய மருத்துவரை அணுகவும். மருத்துவர் அனுமதியின்றி கடுமையான உடற்பயிற்சி மற்றும் புகையிலையைத் தவிர்க்கவும்."
+        }
+      },
+      "retest": {
+        "Low": {"test_en": "Lipid Profile & Blood Pressure", "test_ta": "கொழுப்பு பரிசோதனை (Lipid Profile) & இரத்த அழுத்தம்", "when_en": "Every 12 months", "when_ta": "12 மாதங்களுக்கு ஒருமுறை", "months": 12},
+        "Moderate": {"test_en": "Lipid Profile & Blood Pressure Check", "test_ta": "கொழுப்பு பரிசோதனை & இரத்த அழுத்த சோதனை", "when_en": "In 3–6 months", "when_ta": "3–6 மாதங்களில்", "months": 4},
+        "High": {"test_en": "Lipid Profile, ECG & Blood Pressure Review", "test_ta": "கொழுப்பு பரிசோதனை, ECG & இரத்த அழுத்த ஆய்வு", "when_en": "Within 2–4 weeks with a doctor, repeat lipids in 3 months", "when_ta": "2–4 வாரங்களில் மருத்துவருடன், 3 மாதங்களில் மறுபரிசோதனை", "months": 1}
+      },
+      "warning_signs": {
+        "en": "Chest tightness or pain spreading to left arm/jaw, sudden shortness of breath, cold sweats, or fainting.",
+        "ta": "நெஞ்சு வலி அல்லது இறுக்கம், இடது கை/தாடைக்கு வலி பரவுதல், திடீர் மூச்சுத் திணறல், குளிர் வியர்வை அல்லது மயக்கம்."
+      }
+    },
+    "kidney": {
+      "display_name_en": "Kidney Disease",
+      "display_name_ta": "சிறுநீரக நோய்",
+      "specialist_en": "Nephrologist",
+      "specialist_ta": "சிறுநீரக நிபுணர் (Nephrologist)",
+      "what_to_do": {
+        "Low": {
+          "en": "Stay well hydrated with plain water, keep salt under 5 g/day, and avoid unnecessary over-the-counter painkillers.",
+          "ta": "போதுமான அளவு சுத்தமான தண்ணீர் குடிக்கவும், உப்பை 5 கிராமுக்குக் கீழ் வைத்திருக்கவும், மருத்துவர் ஆலோசனையின்றி வலி நிவாரணி மாத்திரைகளைத் தவிர்க்கவும்."
+        },
+        "Moderate": {
+          "en": "Strictly limit salt, pickles, packaged snacks, and cola drinks; monitor blood pressure and avoid self-medicating painkillers (NSAIDs).",
+          "ta": "உப்பு, ஊறுகாய், பாக்கெட் உணவுகள் மற்றும் குளிர்பானங்களைக் குறைக்கவும்; வலி நிவாரணி மாத்திரைகளைச் சுயமாக எடுக்காதீர்கள்."
+        },
+        "High": {
+          "en": "Consult a nephrologist or physician promptly for kidney function (creatinine, eGFR) and urine protein check. Watch potassium-rich foods if potassium is elevated.",
+          "ta": "கிரியேட்டினின், eGFR மற்றும் சிறுநீர் புரத பரிசோதனைக்கு உடனடியாக சிறுநீரக மருத்துவரை அணுகவும். பொட்டாசியம் அதிகம் உள்ள உணவுகளில் கவனம் தேவை."
+        }
+      },
+      "retest": {
+        "Low": {"test_en": "Serum Creatinine & Blood Pressure", "test_ta": "சீரம் கிரியேட்டினின் & இரத்த அழுத்தம்", "when_en": "Every 12 months", "when_ta": "12 மாதங்களுக்கு ஒருமுறை", "months": 12},
+        "Moderate": {"test_en": "Kidney Function Test (RFT) & Urine Albumin", "test_ta": "சிறுநீரக செயல்பாட்டு சோதனை (RFT) & சிறுநீர் அல்புமின்", "when_en": "In 3 months", "when_ta": "3 மாதங்களில்", "months": 3},
+        "High": {"test_en": "RFT (Creatinine, Urea, Electrolytes) & Urine ACR", "test_ta": "RFT (கிரியேட்டினின், யூரியா, தாதுக்கள்) & சிறுநீர் ACR", "when_en": "Within 2–4 weeks, then every 3 months", "when_ta": "2–4 வாரங்களில் மருத்துவ ஆலோசனை, பின் 3 மாதங்களுக்கு ஒருமுறை", "months": 1}
+      },
+      "warning_signs": {
+        "en": "Swelling around eyes, ankles, or feet; foamy urine; severe drop in urine output; persistent nausea or extreme fatigue.",
+        "ta": "கண்கள், கணுக்கால் அல்லது பாதங்களில் வீக்கம், நுரை போன்ற சிறுநீர், சிறுநீர் அளவு குறைதல் அல்லது தொடர் சோர்வு."
+      }
+    },
+    "liver": {
+      "display_name_en": "Liver Disease",
+      "display_name_ta": "கல்லீரல் நோய்",
+      "specialist_en": "Hepatologist / Gastroenterologist",
+      "specialist_ta": "கல்லீரல் மற்றும் இரைப்பை நிபுணர்",
+      "what_to_do": {
+        "Low": {
+          "en": "Limit deep-fried dishes and sugary beverages, avoid alcohol, and maintain an active weight.",
+          "ta": "அதிக எண்ணெய், பொரித்த உணவுகள் மற்றும் இனிப்பு பானங்களைத் தவிர்த்து, மதுவைத் தவிர்க்கவும்."
+        },
+        "Moderate": {
+          "en": "Avoid alcohol completely, cut refined sugar and bakery fats, and aim for gradual weight loss through daily walking.",
+          "ta": "மதுவை முற்றிலும் தவிர்க்கவும், சர்க்கரை மற்றும் பேக்கரி உணவுகளைக் குறைத்து தினசரி நடைப்பயிற்சி செய்யவும்."
+        },
+        "High": {
+          "en": "Consult a hepatologist or gastroenterologist promptly for liver ultrasound and LFT review. Strictly avoid alcohol, herbal/unverified supplements, and heavy fried meals.",
+          "ta": "கல்லீரல் ஸ்கேன் மற்றும் LFT பரிசோதனைக்கு உடனடியாக மருத்துவரை அணுகவும். மது மற்றும் தேவையற்ற மூலிகை/மருந்துகளைத் தவிர்க்கவும்."
+        }
+      },
+      "retest": {
+        "Low": {"test_en": "Liver Function Test (LFT)", "test_ta": "கல்லீரல் செயல்பாட்டு சோதனை (LFT)", "when_en": "Every 12 months", "when_ta": "12 மாதங்களுக்கு ஒருமுறை", "months": 12},
+        "Moderate": {"test_en": "Liver Function Test (SGPT, SGOT, Bilirubin)", "test_ta": "கல்லீரல் நொதி மற்றும் பிலிரூபின் பரிசோதனை", "when_en": "In 3 months", "when_ta": "3 மாதங்களில்", "months": 3},
+        "High": {"test_en": "Repeat LFT & Abdominal Ultrasound", "test_ta": "மறு LFT & வயிற்று அல்ட்ராசவுண்ட்", "when_en": "Within 2–4 weeks with specialist review", "when_ta": "2–4 வாரங்களில் நிபுணர் ஆலோசனையுடன்", "months": 1}
+      },
+      "warning_signs": {
+        "en": "Yellowing of eyes or skin (jaundice), dark tea-colored urine, right upper belly pain, abdominal swelling, or confusion.",
+        "ta": "கண்கள் அல்லது தோல் மஞ்சள் நிறமாதல் (மஞ்சள் காமாலை), அடர் நிற சிறுநீர், வலது மேல் வயிற்று வலி அல்லது வயிற்று வீக்கம்."
+      }
+    }
+  },
+  "diet": {
+    "base_eat_more": [
+      {"en": "Whole millets (ragi, jowar, bajra, kambu) and whole-wheat phulka", "ta": "கேழ்வரகு, சோளம், கம்பு போன்ற சிறுதானியங்கள் மற்றும் கோதுமை சப்பாத்தி"},
+      {"en": "Steamed dal, moong/chana sprouts, and green leafy vegetables (keerai, palak)", "ta": "பாசிப்பயறு, சுண்டல், கீரை வகைகள் மற்றும் பச்சைக் காய்கறிகள்"},
+      {"en": "Fermented steamed foods in moderation (2–3 idlis or 1–2 dosa with vegetable sambar)", "ta": "அளவான இட்லி (2–3) அல்லது தோசை (1–2) உடன் காய்கறி சாம்பார்"},
+      {"en": "Unsweetened thin buttermilk (neer mor / chaas) and plain water", "ta": "சர்க்கரையில்லாத நீர்மோர் மற்றும் சுத்தமான குடிநீர்"}
+    ],
+    "base_limit": [
+      {"en": "Polished white rice (limit to 1 small katori/cup per meal and fill half the plate with vegetables)", "ta": "வெள்ளை சாதத்தை ஒரு சிறிய கப் அளவாகக் குறைத்து, தட்டின் பாதியைக் காய்கறிகளால் நிரப்பவும்"},
+      {"en": "Cooking oil (keep under 3–4 teaspoons per day; prefer mustard, groundnut, or gingelly oil)", "ta": "சமையல் எண்ணெயை நாளொன்றுக்கு 3–4 டீஸ்பூனுக்குள் வைத்திருக்கவும்"},
+      {"en": "Tea/coffee with sugar and bakery biscuits", "ta": "சர்க்கரை சேர்த்த டீ/காபி மற்றும் பேக்கரி பிஸ்கட்கள்"}
+    ],
+    "base_avoid": [
+      {"en": "Deep-fried snacks (samosa, pakoda, bhajji, murukku) and vanaspati/trans fats", "ta": "எண்ணெயில் பொரித்த தின்பண்டங்கள் (சமோசா, பஜ்ஜி, முறுக்கு) மற்றும் வனஸ்பதி"},
+      {"en": "Sugary sodas, packaged fruit juices, and regular Indian sweets", "ta": "குளிர்பானங்கள், பாக்கெட் பழச்சாறுகள் மற்றும் அதிக இனிப்புகள்"},
+      {"en": "Ultra-processed salty foods (instant noodles, chips, excess pickles, papad)", "ta": "அதிக உப்பு கொண்ட ஊறுகாய், அப்பளம், சிப்ஸ் மற்றும் பாக்கெட் உணவுகள்"}
+    ],
+    "overlays": {
+      "diabetes": {
+        "eat_more": {"en": "Methi (fenugreek) seeds/leaves, bitter gourd (karela), cucumber, and protein-rich dal with carbs", "ta": "வெந்தயம், பாகற்காய், வெள்ளரிக்காய் மற்றும் புரதம் நிறைந்த பருப்பு வகைகள்"},
+        "limit": {"en": "Potatoes, white rice, maida parotta, and sweet fruits like mango/banana in large portions", "ta": "உருளைக்கிழங்கு, வெள்ளை சாதம், மைதா பரோட்டா மற்றும் இனிப்பு பழங்களின் அளவைக் குறைக்கவும்"},
+        "avoid": {"en": "Sugar in tea/coffee, jaggery sweets, payasam, and sweetened beverages", "ta": "டீ/காபியில் சர்க்கரை, இனிப்பு பாயசம் மற்றும் சர்க்கரை பானங்களைத் தவிர்க்கவும்"}
+      },
+      "heart": {
+        "eat_more": {"en": "Soaked almonds (4–5), walnuts (2), ground flaxseed, garlic, and fiber-rich oats/millets", "ta": "ஊறவைத்த பாதாம் (4–5), வால்நட் (2), ஆளி விதை, பூண்டு மற்றும் நார்ச்சத்து உணவுகள்"},
+        "limit": {"en": "Ghee, butter, coconut-heavy gravies, and egg yolks (prefer egg whites)", "ta": "நெய், வெண்ணெய், அதிக தேங்காய் குழம்பு மற்றும் முட்டை மஞ்சள் கருவைக் குறைக்கவும்"},
+        "avoid": {"en": "Red meat, organ meats, salted pickles/papad, and reheated frying oil", "ta": "சிவப்பு இறைச்சி, அதிக உப்பு ஊறுகாய்/அப்பளம் மற்றும் மீண்டும் சுடவைத்த எண்ணெய்"}
+      },
+      "kidney": {
+        "eat_more": {"en": "Fresh home-cooked low-salt vegetables (bottle gourd/sorakkai, ridge gourd, cabbage, apple)", "ta": "குறைந்த உப்பில் சமைத்த சுரைக்காய், பீர்க்கங்காய், முட்டைக்கோஸ் மற்றும் ஆப்பிள்"},
+        "limit": {"en": "Added table salt (< 1/2 tsp/day), excess protein shakes/supplements, and dark colas", "ta": "உப்பு அளவைக் கணிசமாகக் குறைத்து, புரதப் பொடிகள் மற்றும் கோலா பானங்களைத் தவிர்க்கவும்"},
+        "avoid": {"en": "Pickles, papad, salted chips, processed meats, and unprescribed painkillers/herbal powders", "ta": "ஊறுகாய், அப்பளம், உப்பு தின்பண்டங்கள் மற்றும் மருத்துவர் அனுமதியற்ற மாத்திரை/பொடி வகைகள்"}
+      },
+      "high_potassium": {
+        "eat_more": {"en": "Leached/boiled vegetables (discard boiling water), apple, guava, and pear", "ta": "தண்ணீரில் வேகவைத்து நீர் வடித்த காய்கறிகள், ஆப்பிள் மற்றும் கொய்யா"},
+        "limit": {"en": "High-potassium foods such as coconut water, banana, orange juice, tomato puree, and spinach", "ta": "இளநீர், வாழைப்பழம், ஆரஞ்சு சாறு மற்றும் தக்காளி சாஸ் போன்ற அதிக பொட்டாசியம் உணவுகளைக் குறைக்கவும்"},
+        "avoid": {"en": "Low-sodium salt substitutes containing potassium chloride", "ta": "பொட்டாசியம் கலந்த செயற்கை உப்பு மாற்றுகளைத் தவிர்க்கவும்"}
+      },
+      "liver": {
+        "eat_more": {"en": "Steamed vegetables, turmeric & ginger in regular cooking, green tea/black coffee (unsweetened), and whole dal", "ta": "ஆவியில் வேகவைத்த காய்கறிகள், சமையலில் மஞ்சள்/இஞ்சி, சர்க்கரையில்லாத கிரீன் டீ மற்றும் பருப்பு"},
+        "limit": {"en": "Refined sugars, fructose corn syrup, and heavy oily gravies", "ta": "சுத்திகரிக்கப்பட்ட சர்க்கரை மற்றும் அதிக எண்ணெய் குழம்புகளைக் குறைக்கவும்"},
+        "avoid": {"en": "All forms of alcohol, deep-fried fast food, and unverified herbal liver tonics", "ta": "அனைத்து வகையான மதுபானங்கள், எண்ணெயில் பொரித்த உணவுகள் மற்றும் அங்கீகரிக்கப்படாத டானிக்குகள்"}
+      }
+    },
+    "meal_plans": {
+      "veg": {
+        "breakfast": {"en": "2 ragi idlis or 1 vegetable ragi dosa + 1 bowl drumstick/vegetable sambar (no coconut chutney excess)", "ta": "2 கேழ்வரகு இட்லி அல்லது 1 காய்கறி ராகி தோசை + 1 கிண்ணம் காய்கறி சாம்பார்"},
+        "mid_morning": {"en": "1 glass unsweetened thin buttermilk (mor) or 1 guava/apple + 4 soaked almonds", "ta": "1 கிளாஸ் சர்க்கரையில்லாத நீர்மோர் அல்லது 1 கொய்யா/ஆப்பிள் + 4 ஊறவைத்த பாதாம்"},
+        "lunch": {"en": "2 whole-wheat phulkas (or 1 small cup brown/hand-pounded rice) + 1 cup moong/toor dal + 1 cup stir-fried keerai/beans poriyal + cucumber salad", "ta": "2 கோதுமை சப்பாத்தி (அல்லது 1 சிறிய கப் கைக்குத்தல் அரிசி சாதம்) + 1 கப் பருப்பு + 1 கப் கீரை/பீன்ஸ் பொரியல் + வெள்ளரி சாலட்"},
+        "evening": {"en": "Unsweetened green tea/filter coffee (no sugar) + 1 small bowl roasted chana or boiled sundal", "ta": "சர்க்கரையில்லாத கிரீன் டீ/காபி + 1 சிறிய கிண்ணம் வறுத்த கடலை அல்லது சுண்டல்"},
+        "dinner": {"en": "2 soft millet/wheat rotis or 2 steamed idlis + bottle gourd (sorakkai) kootu + clear vegetable soup", "ta": "2 சிறுதானிய/கோதுமை ரொட்டி அல்லது 2 இட்லி + சுரைக்காய் கூட்டு + காய்கறி சூப்"}
+      },
+      "non_veg": {
+        "breakfast": {"en": "2 egg-white omelette with onions/spinach + 2 steamed idlis or 1 millet dosa with sambar", "ta": "2 முட்டை வெள்ளைக் கரு ஆம்லெட் + 2 இட்லி அல்லது 1 சிறுதானிய தோசை உடன் சாம்பார்"},
+        "mid_morning": {"en": "1 glass unsweetened buttermilk + 1 medium apple/papaya bowl", "ta": "1 கிளாஸ் நீர்மோர் + 1 ஆப்பிள் அல்லது பப்பாளி துண்டுகள்"},
+        "lunch": {"en": "1 small cup brown/parboiled rice or 2 phulkas + 100g grilled/steamed fish (or skinless chicken curry with minimal oil) + 1 cup vegetable poriyal + salad", "ta": "1 சிறிய கப் புழுங்கல்/பழுப்பு அரிசி அல்லது 2 சப்பாத்தி + 100 கிராம் வேகவைத்த/கிரில் மீன் (அல்லது தோல் நீக்கிய சிக்கன்) + காய்கறி பொரியல் + சாலட்"},
+        "evening": {"en": "Unsweetened tea/black coffee + roasted makhana or 1 small bowl boiled peanuts", "ta": "சர்க்கரையில்லாத டீ/காபி + வறுத்த மக்கானா அல்லது வேகவைத்த நிலக்கடலை"},
+        "dinner": {"en": "2 phulkas + 1 cup clear chicken/vegetable soup + stir-fried cabbage or ridge gourd", "ta": "2 சப்பாத்தி + 1 கப் சிக்கன்/காய்கறி சூப் + முட்டைக்கோஸ் அல்லது பீர்க்கங்காய் பொரியல்"}
+      },
+      "eggetarian": {
+        "breakfast": {"en": "2 boiled egg whites (or 1 whole egg) + 2 ragi/oats idlis with vegetable sambar", "ta": "2 வேகவைத்த முட்டை வெள்ளைக் கரு + 2 ராகி/ஓட்ஸ் இட்லி உடன் சாம்பார்"},
+        "mid_morning": {"en": "1 glass unsweetened buttermilk + 4 soaked almonds", "ta": "1 கிளாஸ் நீர்மோர் + 4 ஊறவைத்த பாதாம்"},
+        "lunch": {"en": "2 whole-wheat phulkas + 1 cup dal + 1 cup keerai/beans poriyal + fresh cucumber-carrot salad", "ta": "2 கோதுமை சப்பாத்தி + 1 கப் பருப்பு + 1 கப் கீரை/பீன்ஸ் பொரியல் + சாலட்"},
+        "evening": {"en": "Unsweetened green tea + 1 small bowl chickpea sundal", "ta": "சர்க்கரையில்லாத கிரீன் டீ + 1 சிறிய கிண்ணம் கொண்டைக்கடலை சுண்டல்"},
+        "dinner": {"en": "2 millet rotis or 1 cup millet pongal/khichdi with extra vegetables + 1 egg-white bhurji (low oil)", "ta": "2 சிறுதானிய ரொட்டி அல்லது காய்கறி சிறுதானிய கிச்சடி + குறைந்த எண்ணெய் முட்டை வெள்ளைக் கரு பொரியல்"}
+      }
+    }
+  }
+}
