@@ -14,9 +14,11 @@ from app.core.config import get_settings
 from app.core.database import init_db
 from app.routers import (
     admin_router,
+    appointments_router,
     assessments_router,
     auth_router,
     health_router,
+    hospitals_router,
     ocr_router,
     reference_router,
     trends_router,
@@ -118,6 +120,8 @@ def create_app() -> FastAPI:
     application.include_router(admin_router, prefix=api_prefix)
     application.include_router(ocr_router, prefix=api_prefix)
     application.include_router(reference_router, prefix=api_prefix)
+    application.include_router(hospitals_router, prefix=api_prefix)
+    application.include_router(appointments_router, prefix=api_prefix)
 
     return application
 

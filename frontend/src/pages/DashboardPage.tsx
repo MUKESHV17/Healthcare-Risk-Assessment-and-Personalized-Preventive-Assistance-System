@@ -207,7 +207,7 @@ export function DashboardPage() {
                       <Line
                         type="monotone"
                         dataKey="diabetes"
-                        name="Diabetes"
+                        name={t("diseases.diabetes")}
                         stroke="#0f766e"
                         strokeWidth={2}
                         dot={{ r: 3 }}
@@ -215,7 +215,7 @@ export function DashboardPage() {
                       <Line
                         type="monotone"
                         dataKey="heart"
-                        name="Heart"
+                        name={t("diseases.heart")}
                         stroke="#0284c7"
                         strokeWidth={2}
                         dot={{ r: 3 }}
@@ -223,7 +223,7 @@ export function DashboardPage() {
                       <Line
                         type="monotone"
                         dataKey="kidney"
-                        name="Kidney"
+                        name={t("diseases.kidney")}
                         stroke="#d97706"
                         strokeWidth={2}
                         dot={{ r: 3 }}
@@ -231,7 +231,7 @@ export function DashboardPage() {
                       <Line
                         type="monotone"
                         dataKey="liver"
-                        name="Liver"
+                        name={t("diseases.liver")}
                         stroke="#7c3aed"
                         strokeWidth={2}
                         dot={{ r: 3 }}

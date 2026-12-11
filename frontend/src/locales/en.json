@@ -182,6 +182,47 @@
     "emptyTitle": "Need at least 2 assessments to compare",
     "emptyDesc": "Complete another screening to compare side-by-side progress."
   },
+  "hospitals": {
+    "title": "Nearby Hospitals & Clinics",
+    "subtitle": "Find real hospitals and clinics near you using OpenStreetMap (no paid API key).",
+    "cityLabel": "City or area",
+    "specialtyLabel": "Specialty filter",
+    "radiusLabel": "Radius",
+    "searchBtn": "Search",
+    "useLocation": "Use my location",
+    "osmNote": "Hospital data is from OpenStreetMap and may be incomplete. Please confirm by phone.",
+    "directions": "Get directions",
+    "emptyTitle": "No hospitals found in this radius",
+    "emptyDesc": "Try increasing the search radius or typing a nearby major city."
+  },
+  "appointments": {
+    "title": "Demo Doctor Appointments",
+    "subtitle": "Preview how specialist follow-up booking works using fictional sample doctors.",
+    "demoBanner": "DEMO – sample doctors, no real appointment is made",
+    "pickDoctor": "Select a Sample Doctor (Demo)",
+    "pickSlot": "Choose Date & Time Slot",
+    "selectDate": "Preferred date",
+    "selectTime": "Available demo slots",
+    "confirmBtn": "Confirm Demo Appointment",
+    "confirmedTitle": "Demo Appointment Confirmed",
+    "myAppointments": "Your Demo Appointments",
+    "reschedule": "Reschedule",
+    "cancel": "Cancel"
+  },
+  "profile": {
+    "title": "Your Profile & Preferences",
+    "subtitle": "Save your age, height, weight, and preferred language for faster screenings.",
+    "cardDesc": "Used to prefill new screenings and calculate your target healthy weight.",
+    "languageLabel": "Preferred language",
+    "saveBtn": "Save Changes",
+    "savedToast": "Profile updated"
+  },
+  "diseases": {
+    "diabetes": "Diabetes",
+    "heart": "Heart Disease",
+    "kidney": "Kidney Disease",
+    "liver": "Liver Disease"
+  },
   "common": {
     "loading": "Loading...",
     "comingSoon": "Interactive workflow wired in the upcoming phase.",

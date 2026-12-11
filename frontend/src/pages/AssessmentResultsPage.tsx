@@ -41,6 +41,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Modal } from "@/components/ui/modal";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/contexts/ToastContext";
+import { useLabReference } from "@/contexts/LabReferenceContext";
 import {
   deleteAssessmentApi,
   extractApiError,
@@ -65,6 +66,7 @@ export function AssessmentResultsPage({
   const { id } = useParams<{ id: string }>();
   const { t, i18n } = useTranslation();
   const { toast } = useToast();
+  const { getLocalizedLab } = useLabReference();
   const navigate = useNavigate();
 
   const [assessment, setAssessment] = useState<AssessmentRecord | null>(null);
@@ -346,11 +348,14 @@ export function AssessmentResultsPage({
           <div className="grid gap-5 lg:grid-cols-2">
             {Object.entries(predictions).map(([diseaseKey, pred]) => {
               const guidance = plan.per_disease?.[diseaseKey];
-              const chartData = pred.top_factors.slice(0, 5).map((f) => ({
-                name: f.display_name.split(" (")[0],
-                impact: Number(f.impact.toFixed(3)),
-                fill: f.direction === "increases_risk" ? "#ef4444" : "#10b981",
-              }));
+              const chartData = pred.top_factors.slice(0, 5).map((f) => {
+                const localized = getLocalizedLab(f.feature, f.display_name);
+                return {
+                  name: localized.label.split(" (")[0],
+                  impact: Number(f.impact.toFixed(3)),
+                  fill: f.direction === "increases_risk" ? "#ef4444" : "#10b981",
+                };
+              });
 
               return (
                 <Card key={diseaseKey} className="overflow-hidden">
@@ -406,13 +411,25 @@ export function AssessmentResultsPage({
                         </p>
                         {pred.top_factors.slice(0, 4).map((factor) => {
                           const up = factor.direction === "increases_risk";
+                          const localized = getLocalizedLab(
+                            factor.feature,
+                            factor.display_name
+                          );
                           return (
                             <div
                               key={factor.feature}
                               className="flex items-center justify-between gap-2 rounded-xl bg-muted/50 px-3 py-1.5 text-xs"
                             >
                               <span className="truncate font-medium">
-                                {factor.display_name}:{" "}
+                                {localized.description ? (
+                                  <MedicalTerm
+                                    term={localized.label}
+                                    definition={localized.description}
+                                  />
+                                ) : (
+                                  localized.label
+                                )}
+                                :{" "}
                                 <strong>
                                   {factor.value} {factor.unit}
                                 </strong>
@@ -753,6 +770,7 @@ export function AssessmentResultsPage({
             {Object.entries(labs).map(([key, val]) => {
               const spec = BIOMARKER_SPEC_MAP[key];
               if (!spec) return null;
+              const localized = getLocalizedLab(key, spec.label);
               const status =
                 val < spec.normalMin
                   ? "low"
@@ -775,10 +793,13 @@ export function AssessmentResultsPage({
                 >
                   <div className="sm:col-span-4">
                     <div className="text-sm font-semibold">
-                      <MedicalTerm term={spec.label} definition={spec.tooltip} />
+                      <MedicalTerm
+                        term={localized.label}
+                        definition={localized.description || spec.tooltip}
+                      />
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Normal: {spec.normalRange}
+                      Normal: {localized.normalRange ?? spec.normalRange}
                     </p>
                   </div>
 

@@ -23,6 +23,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useLabReference } from "@/contexts/LabReferenceContext";
 import { fetchTrendsApi, type TrendsResponse } from "@/lib/api";
 import { BIOMARKER_SPEC_MAP } from "@/lib/biomarkers";
 
@@ -106,6 +107,7 @@ type RangeFilter = "all" | "180d" | "90d" | "30d";
 
 export function TrendsPage() {
   const { t } = useTranslation();
+  const { getLocalizedLab } = useLabReference();
   const [trends, setTrends] = useState<TrendsResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedMetric, setSelectedMetric] = useState("glucose");
@@ -299,7 +301,7 @@ export function TrendsPage() {
             >
               {availableMetrics.map((m) => (
                 <option key={m.key} value={m.key}>
-                  {m.label} ({m.unit})
+                  {getLocalizedLab(m.key, m.label).label} ({m.unit})
                 </option>
               ))}
             </select>
@@ -440,7 +442,7 @@ export function TrendsPage() {
               <Line
                 type="monotone"
                 dataKey="diabetes"
-                name="Diabetes"
+                name={t("diseases.diabetes")}
                 stroke="#0f766e"
                 strokeWidth={2.5}
                 dot={{ r: 4 }}
@@ -448,7 +450,7 @@ export function TrendsPage() {
               <Line
                 type="monotone"
                 dataKey="heart"
-                name="Heart"
+                name={t("diseases.heart")}
                 stroke="#0284c7"
                 strokeWidth={2.5}
                 dot={{ r: 4 }}
@@ -456,7 +458,7 @@ export function TrendsPage() {
               <Line
                 type="monotone"
                 dataKey="kidney"
-                name="Kidney"
+                name={t("diseases.kidney")}
                 stroke="#d97706"
                 strokeWidth={2.5}
                 dot={{ r: 4 }}
@@ -464,7 +466,7 @@ export function TrendsPage() {
               <Line
                 type="monotone"
                 dataKey="liver"
-                name="Liver"
+                name={t("diseases.liver")}
                 stroke="#7c3aed"
                 strokeWidth={2.5}
                 dot={{ r: 4 }}

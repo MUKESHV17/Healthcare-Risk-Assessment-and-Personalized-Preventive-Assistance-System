@@ -1,14 +1,26 @@
 import { Languages } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { useAuth } from "@/contexts/AuthContext";
 import { setAppLanguage } from "@/i18n";
+import { updateProfileApi } from "@/lib/api";
 
 export function LanguageToggle() {
   const { i18n } = useTranslation();
+  const { user, refreshUser } = useAuth();
   const isTamil = i18n.language === "ta";
 
-  const toggle = () => {
-    setAppLanguage(isTamil ? "en" : "ta");
+  const toggle = async () => {
+    const nextLang: "en" | "ta" = isTamil ? "en" : "ta";
+    setAppLanguage(nextLang);
+    if (user) {
+      try {
+        await updateProfileApi({ language: nextLang });
+        await refreshUser();
+      } catch {
+        /* local preference still saved */
+      }
+    }
   };
 
   return (

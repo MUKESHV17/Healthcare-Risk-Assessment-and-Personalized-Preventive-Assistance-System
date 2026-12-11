@@ -117,3 +117,20 @@ Accepts a multipart `file` upload (`.pdf`, `.png`, `.jpg`, `.jpeg`, max `10 MB`)
 ### `GET /api/v1/reference/labs`
 Returns `/backend/app/data/lab_reference.json` with biomarker synonyms, normal ranges, valid physiological bounds, and plain-language descriptions in English and Tamil (`description_en`, `description_ta`).
 
+---
+
+## Nearby Hospitals & Demo Appointments
+
+### `GET /api/v1/hospitals?lat=&lng=&city=&radius=&specialty=` (JWT required)
+Searches OpenStreetMap Nominatim (when `city` is provided) and Overpass API (`amenity=hospital|clinic|doctors`) with caching, polite `User-Agent`, rate-limiting, and graceful timeout fallback. Returns facility name, address, phone, Haversine distance (`distance_km`), coordinates, and Google Maps / OpenStreetMap direction links.
+
+### `GET /api/v1/appointments/doctors?specialty=` (JWT required)
+Returns the fictional sample doctors directory with the `"DEMO – sample doctors, no real appointment is made"` badge.
+
+### `GET /api/v1/appointments` & `POST /api/v1/appointments` (JWT required)
+Lists or books demo appointments (`is_demo=true` enforced) for the logged-in user.
+
+### `PATCH /api/v1/appointments/{id}` (JWT required)
+Reschedules (`datetime`) or cancels (`status="cancelled"`) a user-owned demo appointment.
+
+

@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useLabReference } from "@/contexts/LabReferenceContext";
 import {
   compareAssessmentsApi,
   listAssessmentsApi,
@@ -27,6 +28,7 @@ import { BIOMARKER_SPEC_MAP } from "@/lib/biomarkers";
 
 export function ComparePage() {
   const { t } = useTranslation();
+  const { getLocalizedLab } = useLabReference();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [assessments, setAssessments] = useState<AssessmentRecord[]>([]);
@@ -314,15 +316,18 @@ export function ComparePage() {
                     .filter(([, item]) => item.before !== null || item.after !== null)
                     .map(([key, item]) => {
                       const spec = BIOMARKER_SPEC_MAP[key];
-                      const label = spec?.label ?? key;
+                      const localized = getLocalizedLab(key, spec?.label ?? key);
                       const unit = spec?.unit ?? "";
                       return (
                         <tr key={key}>
                           <td className="py-3 pr-4 font-medium">
-                            {spec ? (
-                              <MedicalTerm term={label} definition={spec.tooltip} />
+                            {spec || localized.description ? (
+                              <MedicalTerm
+                                term={localized.label}
+                                definition={localized.description || spec?.tooltip || ""}
+                              />
                             ) : (
-                              label
+                              localized.label
                             )}
                           </td>
                           <td className="py-3 pr-4 text-muted-foreground">

@@ -472,6 +472,120 @@ export async function compareAssessmentsApi(
   return data;
 }
 
+export async function updateProfileApi(payload: {
+  name?: string;
+  age?: number | null;
+  gender?: "Male" | "Female" | "Other" | null;
+  height_cm?: number | null;
+  weight_kg?: number | null;
+  language?: "en" | "ta";
+}): Promise<UserProfile> {
+  const { data } = await apiClient.put<UserProfile>("/api/v1/users/me", payload);
+  return data;
+}
+
+export interface HospitalItem {
+  id: string;
+  name: string;
+  amenity: string;
+  specialty_tag?: string | null;
+  specialty_match: boolean;
+  address: string;
+  phone?: string | null;
+  lat: number;
+  lng: number;
+  distance_km: number;
+  osm_directions_url: string;
+  google_maps_url: string;
+}
+
+export interface HospitalSearchResponse {
+  center: { lat: number; lng: number } | null;
+  resolved_location: string;
+  radius_m: number;
+  specialty: string;
+  count: number;
+  hospitals: HospitalItem[];
+  fallback_used: boolean;
+  notice?: string | null;
+  disclaimer: string;
+}
+
+export async function searchHospitalsApi(params: {
+  lat?: number;
+  lng?: number;
+  city?: string;
+  radius?: number;
+  specialty?: string;
+}): Promise<HospitalSearchResponse> {
+  const { data } = await apiClient.get<HospitalSearchResponse>("/api/v1/hospitals", {
+    params,
+  });
+  return data;
+}
+
+export interface SampleDoctor {
+  id: string;
+  name: string;
+  specialty: string;
+  hospital: string;
+  city: string;
+  experience_years: number;
+  languages: string[];
+  fee_inr: number;
+  slots: string[];
+}
+
+export interface DemoAppointment {
+  id: number;
+  user_id: number;
+  doctor_name: string;
+  specialty: string;
+  hospital: string;
+  datetime: string;
+  status: "scheduled" | "cancelled" | "completed";
+  is_demo: boolean;
+}
+
+export async function listSampleDoctorsApi(specialty?: string): Promise<{
+  demo_badge: string;
+  doctors: SampleDoctor[];
+}> {
+  const { data } = await apiClient.get("/api/v1/appointments/doctors", {
+    params: specialty ? { specialty } : undefined,
+  });
+  return data;
+}
+
+export async function listAppointmentsApi(): Promise<DemoAppointment[]> {
+  const { data } = await apiClient.get<DemoAppointment[]>("/api/v1/appointments");
+  return data;
+}
+
+export async function createAppointmentApi(payload: {
+  doctor_name: string;
+  specialty: string;
+  hospital: string;
+  datetime: string;
+}): Promise<DemoAppointment> {
+  const { data } = await apiClient.post<DemoAppointment>(
+    "/api/v1/appointments",
+    payload
+  );
+  return data;
+}
+
+export async function updateAppointmentApi(
+  id: number,
+  payload: { datetime?: string; status?: "scheduled" | "cancelled" }
+): Promise<DemoAppointment> {
+  const { data } = await apiClient.patch<DemoAppointment>(
+    `/api/v1/appointments/${id}`,
+    payload
+  );
+  return data;
+}
+
 export function extractApiError(err: unknown, fallback = "Something went wrong."): string {
   if (axios.isAxiosError(err)) {
     const data = err.response?.data as

@@ -1,0 +1,181 @@
+{
+  "demo_badge": "DEMO – sample doctors, no real appointment is made",
+  "doctors": [
+    {
+      "id": "doc-dia-1",
+      "name": "Dr. Ananya Sundaram (Demo)",
+      "specialty": "Diabetologist / Endocrinologist",
+      "hospital": "Lotus Preventive Care Centre (Demo)",
+      "city": "Chennai",
+      "experience_years": 14,
+      "languages": ["English", "Tamil"],
+      "fee_inr": 600,
+      "slots": ["09:30", "11:00", "16:30", "18:00"]
+    },
+    {
+      "id": "doc-dia-2",
+      "name": "Dr. Rajeshwar Nair (Demo)",
+      "specialty": "Diabetologist / Endocrinologist",
+      "hospital": "GreenValley Metabolic Clinic (Demo)",
+      "city": "Bengaluru",
+      "experience_years": 11,
+      "languages": ["English", "Malayalam", "Hindi"],
+      "fee_inr": 700,
+      "slots": ["10:00", "12:15", "17:00"]
+    },
+    {
+      "id": "doc-dia-3",
+      "name": "Dr. Kavitha Balasubramanian (Demo)",
+      "specialty": "Diabetologist / Endocrinologist",
+      "hospital": "Cauvery Wellness Polyclinic (Demo)",
+      "city": "Coimbatore",
+      "experience_years": 9,
+      "languages": ["English", "Tamil"],
+      "fee_inr": 500,
+      "slots": ["09:00", "11:30", "15:30", "17:30"]
+    },
+    {
+      "id": "doc-dia-4",
+      "name": "Dr. Vikram Deshmukh (Demo)",
+      "specialty": "Diabetologist / Endocrinologist",
+      "hospital": "Sunrise Family Hospital (Demo)",
+      "city": "Pune",
+      "experience_years": 16,
+      "languages": ["English", "Hindi", "Marathi"],
+      "fee_inr": 750,
+      "slots": ["10:30", "14:00", "18:30"]
+    },
+    {
+      "id": "doc-car-1",
+      "name": "Dr. Karthikeyan Velu (Demo)",
+      "specialty": "Cardiologist",
+      "hospital": "Marina Heart & Vascular Clinic (Demo)",
+      "city": "Chennai",
+      "experience_years": 18,
+      "languages": ["English", "Tamil"],
+      "fee_inr": 900,
+      "slots": ["09:00", "11:15", "16:00"]
+    },
+    {
+      "id": "doc-car-2",
+      "name": "Dr. Meenakshi Iyer (Demo)",
+      "specialty": "Cardiologist",
+      "hospital": "Horizon Preventive Heart Centre (Demo)",
+      "city": "Chennai",
+      "experience_years": 12,
+      "languages": ["English", "Tamil", "Hindi"],
+      "fee_inr": 800,
+      "slots": ["10:30", "13:00", "17:15"]
+    },
+    {
+      "id": "doc-car-3",
+      "name": "Dr. Arjun Kulkarni (Demo)",
+      "specialty": "Cardiologist",
+      "hospital": "Deccan Cardiac Wellness Hub (Demo)",
+      "city": "Hyderabad",
+      "experience_years": 15,
+      "languages": ["English", "Telugu", "Hindi"],
+      "fee_inr": 850,
+      "slots": ["09:45", "12:00", "16:45"]
+    },
+    {
+      "id": "doc-nep-1",
+      "name": "Dr. Senthil Kumar M (Demo)",
+      "specialty": "Nephrologist",
+      "hospital": "Bharathi Renal Care Clinic (Demo)",
+      "city": "Chennai",
+      "experience_years": 13,
+      "languages": ["English", "Tamil"],
+      "fee_inr": 750,
+      "slots": ["10:00", "12:30", "17:00"]
+    },
+    {
+      "id": "doc-nep-2",
+      "name": "Dr. Shalini Menon (Demo)",
+      "specialty": "Nephrologist",
+      "hospital": "RiverSide Kidney Health Centre (Demo)",
+      "city": "Kochi",
+      "experience_years": 10,
+      "languages": ["English", "Malayalam", "Tamil"],
+      "fee_inr": 650,
+      "slots": ["09:30", "14:30", "18:00"]
+    },
+    {
+      "id": "doc-nep-3",
+      "name": "Dr. Deepak Sharma (Demo)",
+      "specialty": "Nephrologist",
+      "hospital": "Metro Preventive Nephrology Unit (Demo)",
+      "city": "Delhi",
+      "experience_years": 17,
+      "languages": ["English", "Hindi"],
+      "fee_inr": 900,
+      "slots": ["11:00", "15:00", "17:30"]
+    },
+    {
+      "id": "doc-hep-1",
+      "name": "Dr. Nandini Krishnan (Demo)",
+      "specialty": "Hepatologist / Gastroenterologist",
+      "hospital": "Pearl Digestive & Liver Clinic (Demo)",
+      "city": "Chennai",
+      "experience_years": 12,
+      "languages": ["English", "Tamil"],
+      "fee_inr": 750,
+      "slots": ["09:15", "11:45", "16:15"]
+    },
+    {
+      "id": "doc-hep-2",
+      "name": "Dr. Siddharth Rao (Demo)",
+      "specialty": "Hepatologist / Gastroenterologist",
+      "hospital": "Banyan GI & Liver Care (Demo)",
+      "city": "Bengaluru",
+      "experience_years": 14,
+      "languages": ["English", "Kannada", "Hindi"],
+      "fee_inr": 800,
+      "slots": ["10:15", "13:30", "17:45"]
+    },
+    {
+      "id": "doc-hep-3",
+      "name": "Dr. Farhan Qureshi (Demo)",
+      "specialty": "Hepatologist / Gastroenterologist",
+      "hospital": "Crescent Gastro Care (Demo)",
+      "city": "Mumbai",
+      "experience_years": 11,
+      "languages": ["English", "Hindi", "Urdu"],
+      "fee_inr": 850,
+      "slots": ["09:45", "15:30", "18:15"]
+    },
+    {
+      "id": "doc-gen-1",
+      "name": "Dr. Revathi Natarajan (Demo)",
+      "specialty": "General Physician",
+      "hospital": "Adyar Community Health Clinic (Demo)",
+      "city": "Chennai",
+      "experience_years": 15,
+      "languages": ["English", "Tamil"],
+      "fee_inr": 400,
+      "slots": ["08:30", "10:30", "17:00", "19:00"]
+    },
+    {
+      "id": "doc-gen-2",
+      "name": "Dr. Mohan Verma (Demo)",
+      "specialty": "General Physician",
+      "hospital": "Seva Primary Care Centre (Demo)",
+      "city": "Pune",
+      "experience_years": 19,
+      "languages": ["English", "Hindi", "Marathi"],
+      "fee_inr": 450,
+      "slots": ["09:00", "11:30", "16:30"]
+    },
+    {
+      "id": "doc-gen-3",
+      "name": "Dr. Lakshmi Narayanan (Demo)",
+      "specialty": "General Physician",
+      "hospital": "Madurai Family Health Clinic (Demo)",
+      "city": "Madurai",
+      "experience_years": 8,
+      "languages": ["English", "Tamil"],
+      "fee_inr": 350,
+      "slots": ["09:30", "12:00", "17:30", "19:00"]
+    }
+  ]
+}
