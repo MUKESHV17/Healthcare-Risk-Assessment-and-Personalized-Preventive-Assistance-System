@@ -44,6 +44,7 @@ import { useToast } from "@/contexts/ToastContext";
 import { useLabReference } from "@/contexts/LabReferenceContext";
 import {
   deleteAssessmentApi,
+  downloadAssessmentPdf,
   extractApiError,
   getAssessmentApi,
   listAssessmentsApi,
@@ -77,6 +78,7 @@ export function AssessmentResultsPage({
   const [mealView, setMealView] = useState<"veg" | "non_veg">("veg");
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [pdfLoading, setPdfLoading] = useState(false);
 
   // What-If state
   const [sliderValues, setSliderValues] = useState<Record<string, number>>({});
@@ -174,6 +176,23 @@ export function AssessmentResultsPage({
     setWhatIfResult(null);
   };
 
+  const handleDownloadPdf = async () => {
+    if (!assessment) return;
+    setPdfLoading(true);
+    try {
+      await downloadAssessmentPdf(assessment.id, isTamil ? "ta" : "en");
+      toast({ variant: "success", title: t("results.pdfDownloaded") });
+    } catch (err) {
+      toast({
+        variant: "error",
+        title: t("results.pdfFailed"),
+        description: extractApiError(err),
+      });
+    } finally {
+      setPdfLoading(false);
+    }
+  };
+
   const handleDelete = async () => {
     if (!assessment) return;
     setDeleting(true);
@@ -251,16 +270,11 @@ export function AssessmentResultsPage({
           <Button
             variant="outline"
             size="sm"
-            onClick={() =>
-              toast({
-                variant: "info",
-                title: "PDF Export",
-                description: "ReportLab PDF download will be enabled in Phase 10.",
-              })
-            }
+            loading={pdfLoading}
+            onClick={handleDownloadPdf}
           >
-            <Download className="h-4 w-4" />
-            <span>{t("results.downloadPdf")}</span>
+            {!pdfLoading && <Download className="h-4 w-4" />}
+            <span>{pdfLoading ? t("results.downloadingPdf") : t("results.downloadPdf")}</span>
           </Button>
 
           <Link

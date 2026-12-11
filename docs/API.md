@@ -80,6 +80,9 @@ Compares two user-owned assessments (`a` -> `b`), returning:
 - `disease_changes`: per-disease before/after probability, percentage, level, delta, and `status` (`improved` | `worsened` | `same`)
 - `lab_changes`: per-biomarker before/after value, numeric delta, percentage change, and `direction`
 
+### `GET /api/v1/assessments/{id}/report?lang=en|ta`
+Generates and downloads a branded, multi-page ReportLab PDF screening report (`application/pdf`) in English (`en`) or Tamil (`ta`, rendered with Noto Sans Tamil). Includes header metadata, plain-language summary, 4-disease color-coded risk table with horizontal bars, plain-language "Why" + SHAP contributing factors, lab values with normal ranges/statuses, personalized preventive plan, longitudinal risk trend chart + comparison table (when prior assessments exist), and the screening disclaimer + page numbers in every footer.
+
 ### `DELETE /api/v1/assessments/{id}`
 Deletes a user-owned assessment (`404` if missing or owned by another user).
 

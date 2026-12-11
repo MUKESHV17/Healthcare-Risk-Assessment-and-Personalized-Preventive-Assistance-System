@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Calendar,
+  Download,
   Eye,
   FilePlus2,
   GitCompare,
@@ -21,6 +22,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/contexts/ToastContext";
 import {
   deleteAssessmentApi,
+  downloadAssessmentPdf,
   extractApiError,
   listAssessmentsApi,
   type AssessmentRecord,
@@ -30,7 +32,7 @@ type DatePreset = "all" | "30d" | "90d" | "180d";
 type DiseaseFilter = "all" | "diabetes" | "heart" | "kidney" | "liver";
 
 export function HistoryPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { toast } = useToast();
 
   const [assessments, setAssessments] = useState<AssessmentRecord[]>([]);
@@ -41,6 +43,26 @@ export function HistoryPage() {
   const [diseaseFilter, setDiseaseFilter] = useState<DiseaseFilter>("all");
   const [deleteTarget, setDeleteTarget] = useState<AssessmentRecord | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [downloadingId, setDownloadingId] = useState<number | null>(null);
+
+  const handleDownloadPdf = async (assessmentId: number) => {
+    setDownloadingId(assessmentId);
+    try {
+      await downloadAssessmentPdf(
+        assessmentId,
+        i18n.language === "ta" ? "ta" : "en"
+      );
+      toast({ variant: "success", title: t("results.pdfDownloaded") });
+    } catch (err) {
+      toast({
+        variant: "error",
+        title: t("results.pdfFailed"),
+        description: extractApiError(err),
+      });
+    } finally {
+      setDownloadingId(null);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -262,6 +284,20 @@ export function HistoryPage() {
                           <span>{t("history.view")}</span>
                         </Button>
                       </Link>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        loading={downloadingId === item.id}
+                        onClick={() => handleDownloadPdf(item.id)}
+                        aria-label={`Download PDF report for assessment ${item.id}`}
+                      >
+                        {downloadingId !== item.id && <Download className="h-3.5 w-3.5" />}
+                        <span>
+                          {downloadingId === item.id
+                            ? t("results.downloadingPdf")
+                            : "PDF"}
+                        </span>
+                      </Button>
                       <Link to={compareHref}>
                         <Button variant="secondary" size="sm">
                           <GitCompare className="h-3.5 w-3.5" />

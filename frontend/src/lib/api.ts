@@ -586,6 +586,35 @@ export async function updateAppointmentApi(
   return data;
 }
 
+export async function downloadAssessmentPdfApi(
+  id: number,
+  lang: "en" | "ta" = "en"
+): Promise<Blob> {
+  const { data } = await apiClient.get<Blob>(
+    `/api/v1/assessments/${id}/report`,
+    {
+      params: { lang },
+      responseType: "blob",
+    }
+  );
+  return data;
+}
+
+export async function downloadAssessmentPdf(
+  id: number,
+  lang: "en" | "ta" = "en"
+): Promise<void> {
+  const blob = await downloadAssessmentPdfApi(id, lang);
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `medrisk_report_${id}_${lang}.pdf`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function extractApiError(err: unknown, fallback = "Something went wrong."): string {
   if (axios.isAxiosError(err)) {
     const data = err.response?.data as

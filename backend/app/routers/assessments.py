@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -12,6 +12,7 @@ from app.core.rate_limit import api_rate_limiter
 from app.core.security import get_current_user
 from app.models.assessment import Assessment
 from app.models.user import User
+from app.schemas.auth import UserOut
 from app.schemas.assessment import (
     AssessmentOut,
     CompareResponse,
@@ -23,6 +24,7 @@ from app.schemas.assessment import (
 )
 from app.services.audit import log_audit_event
 from app.services.ml_service import SUPPORTED_DISEASES, predict_all
+from app.services.pdf_service import generate_assessment_pdf
 from app.services.recommendation import generate_preventive_plan, run_what_if
 
 router = APIRouter(
@@ -301,6 +303,57 @@ def get_assessment(
     """Return a specific assessment belonging to the authenticated user."""
     record = _get_owned_assessment(db, assessment_id, current_user.id)
     return AssessmentOut.model_validate(record)
+
+
+@router.get(
+    "/{assessment_id}/report",
+    summary="Download a branded bilingual PDF screening report",
+)
+def download_assessment_report_pdf(
+    assessment_id: int,
+    lang: Literal["en", "ta"] = Query(default="en", description="Report language ('en' or 'ta')"),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> Response:
+    """Generate and return a multi-page branded PDF report for the owned assessment."""
+    record = _get_owned_assessment(db, assessment_id, current_user.id)
+    history_records = (
+        db.query(Assessment)
+        .filter(
+            Assessment.user_id == current_user.id,
+            Assessment.created_at <= record.created_at,
+        )
+        .order_by(Assessment.created_at.asc(), Assessment.id.asc())
+        .all()
+    )
+
+    assessment_dict = AssessmentOut.model_validate(record).model_dump()
+    user_dict = UserOut.model_validate(current_user).model_dump()
+    history_list = [AssessmentOut.model_validate(item).model_dump() for item in history_records]
+
+    pdf_bytes = generate_assessment_pdf(
+        assessment=assessment_dict,
+        user=user_dict,
+        history_rows=history_list,
+        lang=lang,
+    )
+
+    log_audit_event(
+        db,
+        user_id=current_user.id,
+        action="assessment.report_pdf",
+        resource_type="assessment",
+        resource_id=assessment_id,
+        details={"lang": lang},
+    )
+
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="medrisk_report_{assessment_id}_{lang}.pdf"'
+        },
+    )
 
 
 @router.delete(
