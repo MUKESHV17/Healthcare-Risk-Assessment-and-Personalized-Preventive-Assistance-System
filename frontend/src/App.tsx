@@ -5,12 +5,15 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { ToastProvider } from "@/contexts/ToastContext";
 import { AssessmentResultsPage } from "@/pages/AssessmentResultsPage";
+import { ComparePage } from "@/pages/ComparePage";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { FeaturePlaceholderPage } from "@/pages/FeaturePlaceholderPage";
+import { HistoryPage } from "@/pages/HistoryPage";
 import { LandingPage } from "@/pages/LandingPage";
 import { LoginPage } from "@/pages/LoginPage";
 import { NewAssessmentPage } from "@/pages/NewAssessmentPage";
 import { RegisterPage } from "@/pages/RegisterPage";
+import { TrendsPage } from "@/pages/TrendsPage";
 
 export function App() {
   return (
@@ -51,10 +54,7 @@ export function App() {
                 path="/history"
                 element={
                   <ProtectedRoute>
-                    <FeaturePlaceholderPage
-                      title="Screening History"
-                      description="Browse, inspect, or delete your past lab screenings."
-                    />
+                    <HistoryPage />
                   </ProtectedRoute>
                 }
               />
@@ -62,10 +62,7 @@ export function App() {
                 path="/trends"
                 element={
                   <ProtectedRoute>
-                    <FeaturePlaceholderPage
-                      title="Longitudinal Health Trends"
-                      description="Track how your biomarkers and risk percentages change over time."
-                    />
+                    <TrendsPage />
                   </ProtectedRoute>
                 }
               />
@@ -73,10 +70,7 @@ export function App() {
                 path="/compare"
                 element={
                   <ProtectedRoute>
-                    <FeaturePlaceholderPage
-                      title="Compare Two Reports"
-                      description="See side-by-side improved or worsened risks and lab changes."
-                    />
+                    <ComparePage />
                   </ProtectedRoute>
                 }
               />

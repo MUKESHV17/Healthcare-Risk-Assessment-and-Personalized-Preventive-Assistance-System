@@ -147,6 +147,41 @@
     "viewAllTrends": "Open full trends",
     "viewReport": "View full report & plan"
   },
+  "history": {
+    "title": "Screening History",
+    "subtitle": "Review your past lab reports, filter by condition or date, and compare progress.",
+    "dateFilter": "Date range",
+    "diseaseFilter": "Condition",
+    "view": "View",
+    "compare": "Compare",
+    "delete": "Delete",
+    "emptyTitle": "No matching assessments",
+    "emptyDesc": "Try widening your date or disease filter, or run a new lab screening."
+  },
+  "trends": {
+    "title": "Longitudinal Health Trends",
+    "subtitle": "Track how your lab markers and disease screening scores change across reports.",
+    "insightsTitle": "Key Insights from Your Reports",
+    "labChartTitle": "Lab Value Over Time (with Normal Range)",
+    "riskChartTitle": "4-Disease Risk Over Time",
+    "selectMetric": "Select biomarker",
+    "selectRange": "Date range",
+    "emptyTitle": "Not enough trend history yet",
+    "emptyDesc": "Save at least one assessment to plot your biomarkers and risk lines."
+  },
+  "compare": {
+    "title": "Compare Two Reports",
+    "subtitle": "See how your disease risks and lab values changed between two screenings.",
+    "baselineLabel": "Baseline Report (Earlier)",
+    "followupLabel": "Follow-Up Report (Newer)",
+    "summaryTitle": "What Changed & Why It Matters",
+    "improved": "Improved",
+    "worsened": "Worsened",
+    "same": "No change",
+    "labTableTitle": "Lab Value Comparison",
+    "emptyTitle": "Need at least 2 assessments to compare",
+    "emptyDesc": "Complete another screening to compare side-by-side progress."
+  },
   "common": {
     "loading": "Loading...",
     "comingSoon": "Interactive workflow wired in the upcoming phase.",

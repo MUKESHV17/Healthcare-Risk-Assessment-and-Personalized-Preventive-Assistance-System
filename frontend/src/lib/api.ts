@@ -430,6 +430,48 @@ export async function fetchTrendsApi(): Promise<TrendsResponse> {
   return data;
 }
 
+export interface CompareResponse {
+  assessment_a: { id: number; created_at: string; source: string };
+  assessment_b: { id: number; created_at: string; source: string };
+  disease_changes: Record<
+    string,
+    {
+      display_name: string;
+      before_probability: number;
+      after_probability: number;
+      before_percentage: number;
+      after_percentage: number;
+      delta_probability: number;
+      delta_percentage: number;
+      before_level: "Low" | "Moderate" | "High";
+      after_level: "Low" | "Moderate" | "High";
+      status: "improved" | "worsened" | "same";
+    }
+  >;
+  lab_changes: Record<
+    string,
+    {
+      before: number | null;
+      after: number | null;
+      delta: number | null;
+      percent_change: number | null;
+      direction: "increased" | "decreased" | "unchanged" | "unavailable";
+    }
+  >;
+  disclaimer: string;
+}
+
+export async function compareAssessmentsApi(
+  a: number,
+  b: number
+): Promise<CompareResponse> {
+  const { data } = await apiClient.get<CompareResponse>(
+    `/api/v1/assessments/compare`,
+    { params: { a, b } }
+  );
+  return data;
+}
+
 export function extractApiError(err: unknown, fallback = "Something went wrong."): string {
   if (axios.isAxiosError(err)) {
     const data = err.response?.data as
