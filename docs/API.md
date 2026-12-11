@@ -53,6 +53,9 @@ Returns the authenticated user's profile.
 ### `PUT /api/v1/users/me`
 Updates the authenticated user's `name`, `age`, `gender`, `height_cm`, `weight_kg`, or `language`.
 
+### `DELETE /api/v1/users/me`
+Permanently deletes the authenticated user account, cascades all saved assessments and demo appointments, anonymizes audit references, and returns `{deleted: true}`.
+
 ---
 
 ## Screening Assessments & What-If
@@ -102,7 +105,7 @@ Returns chronological time series for the logged-in user:
 ## Admin Endpoints (`role == "admin"` required)
 
 ### `GET /api/v1/admin/stats`
-Returns `user_count`, `patient_count`, `admin_count`, `assessment_count`, `risk_distribution` (counts of Low/Moderate/High per disease), and `audit_log_count`.
+Returns `user_count`, `patient_count`, `admin_count`, `assessment_count`, `high_risk_count`, `risk_distribution` (counts of Low/Moderate/High per disease), `assessments_per_week`, and `audit_log_count`.
 
 ### `GET /api/v1/admin/users`
 Returns all registered users (without `hashed_password`) and their `assessment_count`.
@@ -119,6 +122,9 @@ Accepts a multipart `file` upload (`.pdf`, `.png`, `.jpg`, `.jpeg`, max `10 MB`)
 
 ### `GET /api/v1/reference/labs`
 Returns `/backend/app/data/lab_reference.json` with biomarker synonyms, normal ranges, valid physiological bounds, and plain-language descriptions in English and Tamil (`description_en`, `description_ta`).
+
+### `GET /api/v1/reference/models`
+Returns live model metadata (`{disease}_meta.json`) including dataset sources, selected algorithms, held-out benchmark metrics (Accuracy, Precision, Recall, F1, ROC-AUC), risk thresholds, and honest limitations.
 
 ---
 

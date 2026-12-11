@@ -15,6 +15,8 @@
     "hospitals": "Hospitals",
     "appointments": "Appointments",
     "profile": "Profile",
+    "modelMethod": "Model & Method",
+    "privacy": "Privacy Notice",
     "admin": "Admin",
     "signIn": "Sign In",
     "signOut": "Sign Out",
@@ -218,7 +220,13 @@
     "cardDesc": "Used to prefill new screenings and calculate your target healthy weight.",
     "languageLabel": "Preferred language",
     "saveBtn": "Save Changes",
-    "savedToast": "Profile updated"
+    "savedToast": "Profile updated",
+    "dangerTitle": "Delete My Account & Data",
+    "dangerDesc": "Permanently remove your account, saved assessments, and demo appointments from this server.",
+    "deleteAccountBtn": "Delete My Account & Data",
+    "deleteConfirmTitle": "Delete account permanently?",
+    "deleteConfirmDesc": "This cannot be undone. All your lab screenings and appointments will be erased immediately.",
+    "deletedToast": "Account and health data permanently deleted"
   },
   "diseases": {
     "diabetes": "Diabetes",

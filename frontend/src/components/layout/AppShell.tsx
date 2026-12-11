@@ -3,6 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Activity,
+  BookOpen,
   CalendarClock,
   FilePlus2,
   GitCompare,
@@ -10,6 +11,7 @@ import {
   History,
   Hospital,
   LayoutDashboard,
+  Lock,
   LogOut,
   ShieldCheck,
   SlidersHorizontal,
@@ -41,6 +43,8 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/hospitals", labelKey: "nav.hospitals", icon: Hospital },
   { to: "/appointments", labelKey: "nav.appointments", icon: CalendarClock },
   { to: "/profile", labelKey: "nav.profile", icon: UserCircle2 },
+  { to: "/model-method", labelKey: "nav.modelMethod", icon: BookOpen },
+  { to: "/privacy", labelKey: "nav.privacy", icon: Lock },
   { to: "/admin", labelKey: "nav.admin", icon: ShieldCheck, adminOnly: true },
 ];
 
@@ -63,6 +67,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-background text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-card lg:flex">
         <div className="flex items-center gap-3 border-b border-border px-5 py-4">
@@ -183,6 +193,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {/* Page Content */}
         <motion.main
+          id="main-content"
+          tabIndex={-1}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}

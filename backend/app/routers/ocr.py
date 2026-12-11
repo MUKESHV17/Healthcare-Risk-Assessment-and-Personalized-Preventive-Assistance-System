@@ -30,6 +30,17 @@ ALLOWED_CONTENT_TYPES = {
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB
 
 
+def _matches_magic_bytes(content: bytes, suffix: str) -> bool:
+    """Verify file header magic bytes match the claimed extension to block spoofed MIME types."""
+    if suffix == ".pdf":
+        return content.lstrip()[:5] == b"%PDF-"
+    if suffix == ".png":
+        return content.startswith(b"\x89PNG\r\n\x1a\n")
+    if suffix in {".jpg", ".jpeg"}:
+        return content.startswith(b"\xff\xd8\xff")
+    return False
+
+
 @router.post(
     "/extract",
     response_model=OcrExtractResponse,
@@ -41,7 +52,7 @@ async def extract_report_endpoint(
 ) -> OcrExtractResponse:
     """Validate uploaded report, extract biomarkers, and delete the temporary file."""
     _ = current_user
-    filename = file.filename or "report"
+    filename = Path(file.filename or "report").name
     suffix = Path(filename).suffix.lower()
 
     if suffix not in ALLOWED_EXTENSIONS:
@@ -66,6 +77,12 @@ async def extract_report_endpoint(
         raise HTTPException(
             status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
             detail="File size exceeds the 10 MB limit.",
+        )
+
+    if not _matches_magic_bytes(content, suffix):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="File signature does not match PDF, PNG, or JPG format.",
         )
 
     temp_path: Path | None = None

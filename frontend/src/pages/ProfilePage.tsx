@@ -1,20 +1,23 @@
 import * as React from "react";
 import { useState } from "react";
-import { Save, UserCircle2 } from "lucide-react";
+import { Save, ShieldAlert, Trash2, UserCircle2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link, useNavigate } from "react-router-dom";
 
 import { DisclaimerBanner } from "@/components/common/DisclaimerBanner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Modal } from "@/components/ui/modal";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
 import { setAppLanguage } from "@/i18n";
-import { extractApiError, updateProfileApi } from "@/lib/api";
+import { deleteMyAccountApi, extractApiError, updateProfileApi } from "@/lib/api";
 
 export function ProfilePage() {
-  const { user, refreshUser } = useAuth();
+  const { user, refreshUser, logout } = useAuth();
   const { t } = useTranslation();
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   const [name, setName] = useState(user?.name ?? "");
   const [age, setAge] = useState(user?.age ? String(user.age) : "");
@@ -29,6 +32,32 @@ export function ProfilePage() {
   );
   const [language, setLanguage] = useState<"en" | "ta">(user?.language ?? "en");
   const [saving, setSaving] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [confirmWord, setConfirmWord] = useState("");
+  const [deletingAccount, setDeletingAccount] = useState(false);
+
+  const handleDeleteAccount = async () => {
+    if (confirmWord !== "DELETE") return;
+    setDeletingAccount(true);
+    try {
+      await deleteMyAccountApi();
+      toast({
+        variant: "success",
+        title: t("profile.deletedToast"),
+      });
+      logout();
+      navigate("/");
+    } catch (err) {
+      toast({
+        variant: "error",
+        title: "Account deletion failed",
+        description: extractApiError(err),
+      });
+    } finally {
+      setDeletingAccount(false);
+      setDeleteOpen(false);
+    }
+  };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -173,6 +202,74 @@ export function ProfilePage() {
           </form>
         </CardContent>
       </Card>
+
+      <Card className="border-destructive/40 bg-red-50/40 dark:bg-red-950/20">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-base text-destructive">
+            <ShieldAlert className="h-5 w-5" aria-hidden="true" />
+            <span>{t("profile.dangerTitle")}</span>
+          </CardTitle>
+          <CardDescription>{t("profile.dangerDesc")}</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            to="/privacy"
+            className="text-xs font-semibold text-primary underline underline-offset-4"
+          >
+            Read our Privacy & Data Security Notice
+          </Link>
+          <Button
+            variant="destructive"
+            size="sm"
+            onClick={() => {
+              setConfirmWord("");
+              setDeleteOpen(true);
+            }}
+          >
+            <Trash2 className="h-4 w-4" aria-hidden="true" />
+            <span>{t("profile.deleteAccountBtn")}</span>
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Modal
+        open={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        title={t("profile.deleteConfirmTitle")}
+        description={t("profile.deleteConfirmDesc")}
+      >
+        <div className="space-y-4">
+          <div>
+            <label
+              htmlFor="confirm-delete-input"
+              className="mb-1.5 block text-xs font-semibold"
+            >
+              Type <span className="font-mono text-destructive">DELETE</span> to confirm
+            </label>
+            <input
+              id="confirm-delete-input"
+              type="text"
+              value={confirmWord}
+              onChange={(e) => setConfirmWord(e.target.value)}
+              placeholder="DELETE"
+              className="h-10 w-full rounded-xl border border-input bg-background px-3 text-sm"
+            />
+          </div>
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" onClick={() => setDeleteOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              disabled={confirmWord !== "DELETE"}
+              loading={deletingAccount}
+              onClick={handleDeleteAccount}
+            >
+              {t("profile.deleteAccountBtn")}
+            </Button>
+          </div>
+        </div>
+      </Modal>
 
       <DisclaimerBanner />
     </div>

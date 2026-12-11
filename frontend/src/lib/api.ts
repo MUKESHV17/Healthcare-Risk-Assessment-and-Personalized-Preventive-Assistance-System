@@ -615,6 +615,93 @@ export async function downloadAssessmentPdf(
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+export interface AdminUserSummary {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+  age?: number | null;
+  gender?: string | null;
+  language: string;
+  created_at: string;
+  assessment_count: number;
+}
+
+export interface WeeklyAssessmentBucket {
+  week_start: string;
+  week_label: string;
+  count: number;
+}
+
+export interface AdminStatsResponse {
+  user_count: number;
+  patient_count: number;
+  admin_count: number;
+  assessment_count: number;
+  high_risk_count: number;
+  risk_distribution: Record<string, { Low: number; Moderate: number; High: number }>;
+  assessments_per_week: WeeklyAssessmentBucket[];
+  audit_log_count: number;
+  disclaimer: string;
+}
+
+export interface ModelMetricRow {
+  model: string;
+  cv_roc_auc: number;
+  cv_recall: number;
+  accuracy: number;
+  precision: number;
+  recall: number;
+  f1: number;
+  roc_auc: number;
+}
+
+export interface ModelReferenceItem {
+  disease: string;
+  display_name: string;
+  dataset_source: string;
+  best_model: string;
+  calibration_method: string;
+  dataset_rows: number;
+  positive_rate: number;
+  required_features: string[];
+  optional_features: string[];
+  metrics: {
+    best_test: Record<string, number>;
+    all_models: ModelMetricRow[];
+  };
+  trained_at: string;
+}
+
+export interface ModelReferenceResponse {
+  models: ModelReferenceItem[];
+  risk_bands: Record<string, string>;
+  limitations: string[];
+  disclaimer: string;
+}
+
+export async function getAdminStatsApi(): Promise<AdminStatsResponse> {
+  const { data } = await apiClient.get<AdminStatsResponse>("/api/v1/admin/stats");
+  return data;
+}
+
+export async function getAdminUsersApi(): Promise<AdminUserSummary[]> {
+  const { data } = await apiClient.get<AdminUserSummary[]>("/api/v1/admin/users");
+  return data;
+}
+
+export async function getModelReferenceApi(): Promise<ModelReferenceResponse> {
+  const { data } = await apiClient.get<ModelReferenceResponse>("/api/v1/reference/models");
+  return data;
+}
+
+export async function deleteMyAccountApi(): Promise<{ deleted: boolean; message: string }> {
+  const { data } = await apiClient.delete<{ deleted: boolean; message: string }>(
+    "/api/v1/users/me"
+  );
+  return data;
+}
+
 export function extractApiError(err: unknown, fallback = "Something went wrong."): string {
   if (axios.isAxiosError(err)) {
     const data = err.response?.data as

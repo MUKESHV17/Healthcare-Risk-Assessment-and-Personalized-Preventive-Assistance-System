@@ -23,6 +23,14 @@ class AdminUserSummary(BaseModel):
     assessment_count: int
 
 
+class WeeklyAssessmentBucket(BaseModel):
+    """Aggregate assessment volume for a calendar week."""
+
+    week_start: str
+    week_label: str
+    count: int
+
+
 class AdminStatsResponse(BaseModel):
     """Aggregate platform statistics for administrators."""
 
@@ -30,6 +38,8 @@ class AdminStatsResponse(BaseModel):
     patient_count: int
     admin_count: int
     assessment_count: int
+    high_risk_count: int = 0
     risk_distribution: dict[str, dict[str, int]]
+    assessments_per_week: list[WeeklyAssessmentBucket] = []
     audit_log_count: int
     disclaimer: str = "This is a screening aid, not a diagnosis."

@@ -22,7 +22,7 @@ import { RiskBadge } from "@/components/common/RiskBadge";
 import { RiskGauge } from "@/components/common/RiskGauge";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const FEATURES = [
@@ -63,6 +63,12 @@ export function LandingPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-border bg-card/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -81,23 +87,31 @@ export function LandingPage() {
           </Link>
 
           <div className="flex items-center gap-2">
+            <Link
+              to="/model-method"
+              className="hidden rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground md:inline-flex"
+            >
+              {t("nav.modelMethod")}
+            </Link>
+            <Link
+              to="/privacy"
+              className="hidden rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground md:inline-flex"
+            >
+              {t("nav.privacy")}
+            </Link>
             <LanguageToggle />
             <ThemeToggle />
-            <Link to="/login">
-              <Button variant="ghost" size="sm">
-                {t("nav.signIn")}
-              </Button>
+            <Link to="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>
+              {t("nav.signIn")}
             </Link>
-            <Link to="/register">
-              <Button variant="gradient" size="sm">
-                {t("nav.getStarted")}
-              </Button>
+            <Link to="/register" className={buttonVariants({ variant: "gradient", size: "sm" })}>
+              {t("nav.getStarted")}
             </Link>
           </div>
         </div>
       </header>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {/* Hero */}
         <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
           <div className="grid items-center gap-10 lg:grid-cols-12">
@@ -121,16 +135,12 @@ export function LandingPage() {
               </p>
 
               <div className="flex flex-wrap items-center gap-3">
-                <Link to="/register">
-                  <Button variant="gradient" size="lg">
-                    <span>{t("landing.startScreening")}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
+                <Link to="/register" className={buttonVariants({ variant: "gradient", size: "lg" })}>
+                  <span>{t("landing.startScreening")}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <Link to="/login">
-                  <Button variant="outline" size="lg">
-                    {t("landing.demoLogin")}
-                  </Button>
+                <Link to="/login" className={buttonVariants({ variant: "outline", size: "lg" })}>
+                  {t("landing.demoLogin")}
                 </Link>
               </div>
 
@@ -267,22 +277,24 @@ export function LandingPage() {
                 medicines, and helps you prepare informed questions for your doctor.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link to="/register">
-                  <Button
-                    size="lg"
-                    className="bg-white text-teal-800 hover:bg-teal-50"
-                  >
-                    {t("landing.startScreening")}
-                  </Button>
+                <Link
+                  to="/register"
+                  className={buttonVariants({
+                    size: "lg",
+                    className: "bg-white text-teal-800 hover:bg-teal-50",
+                  })}
+                >
+                  {t("landing.startScreening")}
                 </Link>
-                <Link to="/login">
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className="border-white/50 bg-transparent text-white hover:bg-white/10"
-                  >
-                    {t("landing.demoLogin")}
-                  </Button>
+                <Link
+                  to="/login"
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "lg",
+                    className: "border-white/50 bg-transparent text-white hover:bg-white/10",
+                  })}
+                >
+                  {t("landing.demoLogin")}
                 </Link>
               </div>
             </div>
@@ -290,7 +302,20 @@ export function LandingPage() {
         </section>
       </main>
 
-      <DisclaimerBanner compact />
+      <footer className="border-t border-border bg-card/60">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-muted-foreground sm:px-6">
+          <span>MedRisk AI — Preventive Health Screening</span>
+          <div className="flex items-center gap-4">
+            <Link to="/model-method" className="font-medium hover:text-foreground underline-offset-4 hover:underline">
+              {t("nav.modelMethod")}
+            </Link>
+            <Link to="/privacy" className="font-medium hover:text-foreground underline-offset-4 hover:underline">
+              {t("nav.privacy")}
+            </Link>
+          </div>
+        </div>
+        <DisclaimerBanner compact />
+      </footer>
     </div>
   );
 }

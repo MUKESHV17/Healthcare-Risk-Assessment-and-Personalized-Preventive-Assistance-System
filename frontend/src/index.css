@@ -40,12 +40,12 @@
   --card-foreground: 222 47% 11%;
   --popover: 0 0% 100%;
   --popover-foreground: 222 47% 11%;
-  --primary: 173 80% 30%;
+  --primary: 173 80% 26%;
   --primary-foreground: 0 0% 100%;
   --secondary: 199 89% 96%;
-  --secondary-foreground: 195 75% 24%;
+  --secondary-foreground: 195 75% 22%;
   --muted: 210 40% 96%;
-  --muted-foreground: 215 16% 45%;
+  --muted-foreground: 215 18% 38%;
   --accent: 174 60% 94%;
   --accent-foreground: 173 80% 24%;
   --destructive: 0 72% 51%;
