@@ -103,3 +103,17 @@ Returns `user_count`, `patient_count`, `admin_count`, `assessment_count`, `risk_
 
 ### `GET /api/v1/admin/users`
 Returns all registered users (without `hashed_password`) and their `assessment_count`.
+
+---
+
+## OCR Extraction & Lab Reference
+
+### `POST /api/v1/ocr/extract` (JWT required)
+Accepts a multipart `file` upload (`.pdf`, `.png`, `.jpg`, `.jpeg`, max `10 MB`). Extracts selectable PDF text via `pdfplumber` or falls back to `pdf2image` + OpenCV preprocessing + `pytesseract`, parses biomarkers with synonym matching and SI unit conversion, deletes the temp file, and returns:
+- `fields`: `[{name, display_name, value, unit, confidence, source_text, needs_review, is_abnormal, normal_range}]`
+- `extracted_values`: flat key-value map ready for verification
+- `missing_required_by_disease` & `all_missing_required_features`
+
+### `GET /api/v1/reference/labs`
+Returns `/backend/app/data/lab_reference.json` with biomarker synonyms, normal ranges, valid physiological bounds, and plain-language descriptions in English and Tamil (`description_en`, `description_ta`).
+

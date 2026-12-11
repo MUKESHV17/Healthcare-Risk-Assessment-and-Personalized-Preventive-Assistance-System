@@ -1,0 +1,547 @@
+{
+  "version": "1.0.0",
+  "disclaimer": "This is a screening aid, not a diagnosis.",
+  "labs": {
+    "glucose": {
+      "display_name": "Blood Glucose (Sugar)",
+      "display_name_ta": "இரத்த சர்க்கரை (குளுக்கோஸ்)",
+      "standard_unit": "mg/dL",
+      "normal_min": 70.0,
+      "normal_max": 99.0,
+      "normal_range_text": "70 - 99 mg/dL (Fasting)",
+      "valid_min": 20.0,
+      "valid_max": 700.0,
+      "description_en": "The main sugar in your blood that gives your body energy. High fasting levels may signal diabetes risk.",
+      "description_ta": "உடலுக்கு ஆற்றல் தரும் இரத்த சர்க்கரை அளவு. வெறும் வயிற்றில் அதிக அளவு இருப்பது சர்க்கரை நோய் அபாயத்தைக் குறிக்கலாம்.",
+      "synonyms": [
+        "glucose (fasting)",
+        "glucose fasting",
+        "fasting blood glucose",
+        "fasting blood sugar",
+        "fasting plasma glucose",
+        "fasting glucose",
+        "random blood sugar",
+        "random blood glucose",
+        "plasma glucose",
+        "blood glucose",
+        "blood sugar",
+        "fbs",
+        "rbs",
+        "ppbs",
+        "glucose"
+      ],
+      "unit_conversions": {
+        "mg/dl": 1.0,
+        "mg%": 1.0,
+        "mmol/l": 18.0182
+      }
+    },
+    "hba1c": {
+      "display_name": "HbA1c (3-Month Sugar Average)",
+      "display_name_ta": "HbA1c (3 மாத சர்க்கரை சராசரி)",
+      "standard_unit": "%",
+      "normal_min": 4.0,
+      "normal_max": 5.6,
+      "normal_range_text": "Below 5.7% (Normal)",
+      "valid_min": 3.0,
+      "valid_max": 20.0,
+      "description_en": "Shows your average blood sugar level over the past 2 to 3 months.",
+      "description_ta": "கடந்த 2 முதல் 3 மாதங்களில் உங்கள் சராசரி இரத்த சர்க்கரை அளவைக் காட்டும் பரிசோதனை.",
+      "synonyms": [
+        "glycated hemoglobin (hba1c)",
+        "glycated hemoglobin",
+        "glycosylated hemoglobin",
+        "hba1c",
+        "hbalc",
+        "hb a1c",
+        "hb alc",
+        "a1c"
+      ],
+      "unit_conversions": {
+        "%": 1.0
+      }
+    },
+    "hdl": {
+      "display_name": "HDL Cholesterol (Good)",
+      "display_name_ta": "HDL கொலஸ்ட்ரால் (நல்ல கொழுப்பு)",
+      "standard_unit": "mg/dL",
+      "normal_min": 40.0,
+      "normal_max": 90.0,
+      "normal_range_text": ">= 40 mg/dL (Men), >= 50 mg/dL (Women)",
+      "valid_min": 10.0,
+      "valid_max": 150.0,
+      "description_en": "Protective 'good' cholesterol that helps clear excess fat from your blood vessels.",
+      "description_ta": "இரத்த நாளங்களில் உள்ள அதிகப்படியான கொழுப்பை அகற்ற உதவும் நல்ல கொலஸ்ட்ரால்.",
+      "synonyms": [
+        "hdl cholesterol",
+        "cholesterol hdl",
+        "hdl-c",
+        "hdl c",
+        "hdl"
+      ],
+      "unit_conversions": {
+        "mg/dl": 1.0,
+        "mmol/l": 38.67
+      }
+    },
+    "ldl": {
+      "display_name": "LDL Cholesterol (Bad)",
+      "display_name_ta": "LDL கொலஸ்ட்ரால் (கெட்ட கொழுப்பு)",
+      "standard_unit": "mg/dL",
+      "normal_min": 0.0,
+      "normal_max": 100.0,
+      "normal_range_text": "< 100 mg/dL (Optimal)",
+      "valid_min": 10.0,
+      "valid_max": 400.0,
+      "description_en": "'Bad' cholesterol that can slowly build up inside artery walls if elevated.",
+      "description_ta": "அளவுக்கு அதிகமானால் இரத்தக் குழாய்களில் படியக்கூடிய கெட்ட கொலஸ்ட்ரால்.",
+      "synonyms": [
+        "ldl cholesterol",
+        "cholesterol ldl",
+        "ldl-c",
+        "ldl c",
+        "ldl"
+      ],
+      "unit_conversions": {
+        "mg/dl": 1.0,
+        "mmol/l": 38.67
+      }
+    },
+    "triglycerides": {
+      "display_name": "Triglycerides",
+      "display_name_ta": "டிரைகிளிசரைடுகள்",
+      "standard_unit": "mg/dL",
+      "normal_min": 0.0,
+      "normal_max": 150.0,
+      "normal_range_text": "< 150 mg/dL",
+      "valid_min": 20.0,
+      "valid_max": 1500.0,
+      "description_en": "A type of fat in the blood that rises with excess sugar, refined carbs, or alcohol.",
+      "description_ta": "இரத்தத்தில் உள்ள கொழுப்பு வகை; அதிக சர்க்கரை அல்லது எண்ணெய் உணவுகளால் உயரலாம்.",
+      "synonyms": [
+        "serum triglycerides",
+        "triglycerides",
+        "triglyceride",
+        "trigs"
+      ],
+      "unit_conversions": {
+        "mg/dl": 1.0,
+        "mmol/l": 88.57
+      }
+    },
+    "cholesterol": {
+      "display_name": "Total Cholesterol",
+      "display_name_ta": "மொத்த கொலஸ்ட்ரால்",
+      "standard_unit": "mg/dL",
+      "normal_min": 100.0,
+      "normal_max": 200.0,
+      "normal_range_text": "< 200 mg/dL",
+      "valid_min": 50.0,
+      "valid_max": 700.0,
+      "description_en": "The combined amount of good (HDL) and bad (LDL) fats circulating in your blood.",
+      "description_ta": "உங்கள் இரத்தத்தில் உள்ள மொத்த நல்ல மற்றும் கெட்ட கொழுப்பின் அளவு.",
+      "synonyms": [
+        "total cholesterol",
+        "serum cholesterol",
+        "cholesterol total",
+        "cholesterol (total)",
+        "t. cholesterol",
+        "cholesterol"
+      ],
+      "unit_conversions": {
+        "mg/dl": 1.0,
+        "mmol/l": 38.67
+      }
+    },
+    "serum_creatinine": {
+      "display_name": "Serum Creatinine",
+      "display_name_ta": "சீரம் கிரியேட்டினின்",
+      "standard_unit": "mg/dL",
+      "normal_min": 0.6,
+      "normal_max": 1.3,
+      "normal_range_text": "0.6 - 1.3 mg/dL",
+      "valid_min": 0.1,
+      "valid_max": 80.0,
+      "description_en": "A waste product your kidneys filter out of your blood. Higher levels mean your kidneys may be working harder.",
+      "description_ta": "உங்கள் சிறுநீரகங்கள் இரத்தத்தில் இருந்து வடிகட்டும் கழிவுப் பொருள். அளவு அதிகரித்தால் சிறுநீரகச் செயல்பாட்டைக் கவனிக்க வேண்டும்.",
+      "synonyms": [
+        "serum creatinine",
+        "s. creatinine",
+        "s.creatinine",
+        "s creatinine",
+        "creatinine"
+      ],
+      "unit_conversions": {
+        "mg/dl": 1.0,
+        "umol/l": 0.01131,
+        "µmol/l": 0.01131
+      }
+    },
+    "blood_urea": {
+      "display_name": "Blood Urea",
+      "display_name_ta": "இரத்த யூரியா",
+      "standard_unit": "mg/dL",
+      "normal_min": 15.0,
+      "normal_max": 45.0,
+      "normal_range_text": "15 - 45 mg/dL",
+      "valid_min": 1.0,
+      "valid_max": 450.0,
+      "description_en": "A protein breakdown waste product cleared by the kidneys.",
+      "description_ta": "சிறுநீரகங்களால் வெளியேற்றப்படும் புரதச் சிதைவுக் கழிவுப் பொருள்.",
+      "synonyms": [
+        "blood urea nitrogen",
+        "blood urea",
+        "serum urea",
+        "urea",
+        "bun"
+      ],
+      "unit_conversions": {
+        "mg/dl": 1.0,
+        "mmol/l": 6.006
+      }
+    },
+    "sodium": {
+      "display_name": "Serum Sodium",
+      "display_name_ta": "சோடியம்",
+      "standard_unit": "mEq/L",
+      "normal_min": 135.0,
+      "normal_max": 145.0,
+      "normal_range_text": "135 - 145 mEq/L",
+      "valid_min": 90.0,
+      "valid_max": 180.0,
+      "description_en": "A key mineral (electrolyte) that controls fluid balance and blood pressure.",
+      "description_ta": "உடலில் நீர் சமநிலையையும் இரத்த அழுத்தத்தையும் கட்டுப்படுத்தும் முக்கிய உப்புச்சத்து.",
+      "synonyms": [
+        "serum sodium",
+        "sodium (na+)",
+        "sodium (na)",
+        "sodium"
+      ],
+      "unit_conversions": {
+        "meq/l": 1.0,
+        "mmol/l": 1.0
+      }
+    },
+    "potassium": {
+      "display_name": "Serum Potassium",
+      "display_name_ta": "பொட்டாசியம்",
+      "standard_unit": "mEq/L",
+      "normal_min": 3.5,
+      "normal_max": 5.1,
+      "normal_range_text": "3.5 - 5.1 mEq/L",
+      "valid_min": 1.5,
+      "valid_max": 12.0,
+      "description_en": "An essential mineral for steady heartbeat and muscle function, balanced by the kidneys.",
+      "description_ta": "இதயத் துடிப்பு மற்றும் தசை இயக்கத்திற்கு உதவும் தாதுப்பொருள்; சிறுநீரகங்களால் சமநிலைப்படுத்தப்படுகிறது.",
+      "synonyms": [
+        "serum potassium",
+        "potassium (k+)",
+        "potassium (k)",
+        "potassium"
+      ],
+      "unit_conversions": {
+        "meq/l": 1.0,
+        "mmol/l": 1.0
+      }
+    },
+    "hemoglobin": {
+      "display_name": "Hemoglobin (Hb)",
+      "display_name_ta": "ஹீமோகுளோபின் (இரத்த சிவப்பணு)",
+      "standard_unit": "g/dL",
+      "normal_min": 12.0,
+      "normal_max": 17.5,
+      "normal_range_text": "12.0 - 17.5 g/dL",
+      "valid_min": 2.0,
+      "valid_max": 24.0,
+      "description_en": "The oxygen-carrying protein in red blood cells. Low levels can indicate anemia or kidney stress.",
+      "description_ta": "இரத்த சிவப்பணுக்களில் ஆக்ஸிஜனைச் சுமக்கும் புரதம். குறைந்த அளவு இரத்த சோகையைக் குறிக்கலாம்.",
+      "synonyms": [
+        "hemoglobin (hb)",
+        "haemoglobin (hb)",
+        "hemoglobin",
+        "haemoglobin",
+        "hgb",
+        "hb"
+      ],
+      "unit_conversions": {
+        "g/dl": 1.0,
+        "gm/dl": 1.0,
+        "g%": 1.0,
+        "g/l": 0.1
+      }
+    },
+    "sgpt": {
+      "display_name": "SGPT / ALT",
+      "display_name_ta": "SGPT / ALT (கல்லீரல் நொதி)",
+      "standard_unit": "U/L",
+      "normal_min": 7.0,
+      "normal_max": 56.0,
+      "normal_range_text": "7 - 56 U/L",
+      "valid_min": 1.0,
+      "valid_max": 3000.0,
+      "description_en": "A liver enzyme that rises in blood when liver cells are inflamed or stressed (e.g., fatty liver).",
+      "description_ta": "கல்லீரல் செல்கள் பாதிக்கப்படும்போது அல்லது கொழுப்பு கல்லீரல் இருக்கும்போது இரத்தத்தில் உயரும் நொதி.",
+      "synonyms": [
+        "sgpt (alt)",
+        "sgpt / alt",
+        "sgpt/alt",
+        "alt (sgpt)",
+        "alanine aminotransferase",
+        "alanine transaminase",
+        "sgpt",
+        "alt"
+      ],
+      "unit_conversions": {
+        "u/l": 1.0,
+        "iu/l": 1.0
+      }
+    },
+    "sgot": {
+      "display_name": "SGOT / AST",
+      "display_name_ta": "SGOT / AST (கல்லீரல் நொதி)",
+      "standard_unit": "U/L",
+      "normal_min": 10.0,
+      "normal_max": 40.0,
+      "normal_range_text": "10 - 40 U/L",
+      "valid_min": 1.0,
+      "valid_max": 6000.0,
+      "description_en": "An enzyme found in liver and heart/muscle cells; checked alongside SGPT for liver health.",
+      "description_ta": "கல்லீரல் மற்றும் தசைகளில் உள்ள நொதி; கல்லீரல் ஆரோக்கியத்தைக் கண்டறிய SGPT உடன் பரிசோதிக்கப்படுகிறது.",
+      "synonyms": [
+        "sgot (ast)",
+        "sgot / ast",
+        "sgot/ast",
+        "ast (sgot)",
+        "aspartate aminotransferase",
+        "aspartate transaminase",
+        "sgot",
+        "ast"
+      ],
+      "unit_conversions": {
+        "u/l": 1.0,
+        "iu/l": 1.0
+      }
+    },
+    "total_bilirubin": {
+      "display_name": "Total Bilirubin",
+      "display_name_ta": "மொத்த பிலிரூபின்",
+      "standard_unit": "mg/dL",
+      "normal_min": 0.2,
+      "normal_max": 1.2,
+      "normal_range_text": "0.2 - 1.2 mg/dL",
+      "valid_min": 0.0,
+      "valid_max": 100.0,
+      "description_en": "A yellow pigment cleared by the liver. High levels can cause jaundice (yellowing of eyes/skin).",
+      "description_ta": "கல்லீரலால் வெளியேற்றப்படும் மஞ்சள் நிறமி. அதிக அளவு மஞ்சள் காமாலை அறிகுறியாக இருக்கலாம்.",
+      "synonyms": [
+        "total bilirubin",
+        "bilirubin total",
+        "bilirubin (total)",
+        "t. bilirubin",
+        "tot. bilirubin",
+        "tot bilirubin"
+      ],
+      "unit_conversions": {
+        "mg/dl": 1.0,
+        "umol/l": 0.05848,
+        "µmol/l": 0.05848
+      }
+    },
+    "direct_bilirubin": {
+      "display_name": "Direct Bilirubin",
+      "display_name_ta": "நேரடி பிலிரூபின்",
+      "standard_unit": "mg/dL",
+      "normal_min": 0.0,
+      "normal_max": 0.3,
+      "normal_range_text": "0.0 - 0.3 mg/dL",
+      "valid_min": 0.0,
+      "valid_max": 50.0,
+      "description_en": "Bilirubin that has already been processed by the liver for bile excretion.",
+      "description_ta": "கல்லீரலால் பதப்படுத்தப்பட்டு வெளியேற்றத் தயாராக உள்ள பிலிரூபின் அளவு.",
+      "synonyms": [
+        "direct bilirubin",
+        "bilirubin direct",
+        "bilirubin (direct)",
+        "conjugated bilirubin",
+        "d. bilirubin"
+      ],
+      "unit_conversions": {
+        "mg/dl": 1.0,
+        "umol/l": 0.05848,
+        "µmol/l": 0.05848
+      }
+    },
+    "alkaline_phosphatase": {
+      "display_name": "Alkaline Phosphatase (ALP)",
+      "display_name_ta": "அல்கலைன் பாஸ்பேடேஸ் (ALP)",
+      "standard_unit": "U/L",
+      "normal_min": 44.0,
+      "normal_max": 147.0,
+      "normal_range_text": "44 - 147 U/L",
+      "valid_min": 10.0,
+      "valid_max": 3000.0,
+      "description_en": "An enzyme linked to liver bile ducts and bone turnover.",
+      "description_ta": "கல்லீரல் பித்த நாளங்கள் மற்றும் எலும்பு ஆரோக்கியத்துடன் தொடர்புடைய நொதி.",
+      "synonyms": [
+        "alkaline phosphatase (alp)",
+        "alkaline phosphatase",
+        "alk. phosphatase",
+        "alk phosphatase",
+        "alkphos",
+        "alp"
+      ],
+      "unit_conversions": {
+        "u/l": 1.0,
+        "iu/l": 1.0
+      }
+    },
+    "total_proteins": {
+      "display_name": "Total Protein",
+      "display_name_ta": "மொத்த புரதம்",
+      "standard_unit": "g/dL",
+      "normal_min": 6.0,
+      "normal_max": 8.3,
+      "normal_range_text": "6.0 - 8.3 g/dL",
+      "valid_min": 1.0,
+      "valid_max": 15.0,
+      "description_en": "Combined albumin and globulin proteins in your blood, reflecting liver synthesis and nutrition.",
+      "description_ta": "இரத்தத்தில் உள்ள மொத்த அல்புமின் மற்றும் குளோபுலின் புரதங்களின் அளவு.",
+      "synonyms": [
+        "total proteins",
+        "total protein",
+        "serum protein",
+        "t. protein"
+      ],
+      "unit_conversions": {
+        "g/dl": 1.0,
+        "gm/dl": 1.0,
+        "g/l": 0.1
+      }
+    },
+    "ag_ratio": {
+      "display_name": "Albumin / Globulin (A/G) Ratio",
+      "display_name_ta": "அல்புமின் / குளோபுலின் விகிதம்",
+      "standard_unit": "ratio",
+      "normal_min": 1.0,
+      "normal_max": 2.1,
+      "normal_range_text": "1.0 - 2.1",
+      "valid_min": 0.1,
+      "valid_max": 5.0,
+      "description_en": "The ratio of albumin to globulin proteins, used to assess liver and kidney protein balance.",
+      "description_ta": "கல்லீரல் மற்றும் சிறுநீரக புரத சமநிலையைக் காட்டும் அல்புமின்-குளோபுலின் விகிதம்.",
+      "synonyms": [
+        "albumin/globulin ratio",
+        "albumin / globulin ratio",
+        "albumin globulin ratio",
+        "a/g ratio",
+        "a : g ratio",
+        "ag ratio"
+      ],
+      "unit_conversions": {
+        "ratio": 1.0
+      }
+    },
+    "urine_albumin": {
+      "display_name": "Urine Albumin",
+      "display_name_ta": "சிறுநீர் அல்புமின்",
+      "standard_unit": "dipstick (0-5)",
+      "normal_min": 0.0,
+      "normal_max": 0.0,
+      "normal_range_text": "0 / Nil",
+      "valid_min": 0.0,
+      "valid_max": 5.0,
+      "description_en": "Protein leakage into urine; persistent albumin in urine can be an early sign of kidney strain.",
+      "description_ta": "சிறுநீரில் புரதம் கசிவதைச் சோதிக்கும் அளவு; சிறுநீரக அழுத்தத்தின் ஆரம்ப அறிகுறியாக இருக்கலாம்.",
+      "synonyms": [
+        "urine albumin",
+        "albumin (urine)"
+      ],
+      "unit_conversions": {
+        "dipstick": 1.0
+      }
+    },
+    "albumin": {
+      "display_name": "Serum Albumin",
+      "display_name_ta": "சீரம் அல்புமின்",
+      "standard_unit": "g/dL",
+      "normal_min": 3.5,
+      "normal_max": 5.0,
+      "normal_range_text": "3.5 - 5.0 g/dL",
+      "valid_min": 0.5,
+      "valid_max": 8.0,
+      "description_en": "The main protein made by your liver to keep fluid inside blood vessels.",
+      "description_ta": "கல்லீரலால் உற்பத்தி செய்யப்படும் முக்கிய புரதம்; இரத்த நாளங்களில் திரவத்தைத் தக்கவைக்க உதவுகிறது.",
+      "synonyms": [
+        "serum albumin",
+        "albumin (serum)",
+        "albumin"
+      ],
+      "unit_conversions": {
+        "g/dl": 1.0,
+        "gm/dl": 1.0,
+        "g/l": 0.1
+      }
+    },
+    "resting_bp": {
+      "display_name": "Systolic Blood Pressure",
+      "display_name_ta": "மேல் இரத்த அழுத்தம் (Systolic)",
+      "standard_unit": "mmHg",
+      "normal_min": 90.0,
+      "normal_max": 120.0,
+      "normal_range_text": "90 - 120 mmHg",
+      "valid_min": 60.0,
+      "valid_max": 260.0,
+      "description_en": "The top blood pressure number measuring pressure when your heart beats.",
+      "description_ta": "இதயம் துடிக்கும்போது இரத்தக் குழாய்களில் ஏற்படும் மேல் அழுத்த அளவு.",
+      "synonyms": [
+        "systolic blood pressure",
+        "systolic bp",
+        "resting bp",
+        "blood pressure",
+        "bp"
+      ],
+      "unit_conversions": {
+        "mmhg": 1.0
+      }
+    },
+    "blood_pressure": {
+      "display_name": "Diastolic Blood Pressure",
+      "display_name_ta": "கீழ் இரத்த அழுத்தம் (Diastolic)",
+      "standard_unit": "mmHg",
+      "normal_min": 60.0,
+      "normal_max": 80.0,
+      "normal_range_text": "60 - 80 mmHg",
+      "valid_min": 30.0,
+      "valid_max": 160.0,
+      "description_en": "The bottom blood pressure number measuring pressure when your heart rests between beats.",
+      "description_ta": "இதயத் துடிப்புகளுக்கு இடையே இதயம் ஓய்வெடுக்கும்போது உள்ள கீழ் இரத்த அழுத்த அளவு.",
+      "synonyms": [
+        "diastolic blood pressure",
+        "diastolic bp"
+      ],
+      "unit_conversions": {
+        "mmhg": 1.0
+      }
+    },
+    "bmi": {
+      "display_name": "Body Mass Index (BMI)",
+      "display_name_ta": "உடல் நிறை குறியீட்டெண் (BMI)",
+      "standard_unit": "kg/m²",
+      "normal_min": 18.5,
+      "normal_max": 24.9,
+      "normal_range_text": "18.5 - 24.9 kg/m²",
+      "valid_min": 10.0,
+      "valid_max": 80.0,
+      "description_en": "A weight-to-height screening number used alongside waist and lab markers.",
+      "description_ta": "உயரத்திற்கு ஏற்ற உடல் எடையைக் காட்டும் அளவு.",
+      "synonyms": [
+        "body mass index",
+        "bmi"
+      ],
+      "unit_conversions": {
+        "kg/m2": 1.0,
+        "kg/m²": 1.0
+      }
+    }
+  }
+}

@@ -17,6 +17,8 @@ from app.routers import (
     assessments_router,
     auth_router,
     health_router,
+    ocr_router,
+    reference_router,
     trends_router,
     users_router,
 )
@@ -114,6 +116,8 @@ def create_app() -> FastAPI:
     application.include_router(assessments_router, prefix=api_prefix)
     application.include_router(trends_router, prefix=api_prefix)
     application.include_router(admin_router, prefix=api_prefix)
+    application.include_router(ocr_router, prefix=api_prefix)
+    application.include_router(reference_router, prefix=api_prefix)
 
     return application
 

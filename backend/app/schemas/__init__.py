@@ -19,6 +19,11 @@ from app.schemas.auth import (
     UserOut,
     UserProfileUpdate,
 )
+from app.schemas.ocr import (
+    ExtractedFieldOut,
+    LabReferenceResponse,
+    OcrExtractResponse,
+)
 
 __all__ = [
     "RegisterRequest",
@@ -37,4 +42,7 @@ __all__ = [
     "DeleteResponse",
     "AdminUserSummary",
     "AdminStatsResponse",
+    "ExtractedFieldOut",
+    "OcrExtractResponse",
+    "LabReferenceResponse",
 ]
