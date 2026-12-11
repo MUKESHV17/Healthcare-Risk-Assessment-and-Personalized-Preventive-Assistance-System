@@ -1,22 +1,105 @@
-# API Reference
+# MedRisk AI — Backend API Reference
 
-> Status: Phase 1 Skeleton — endpoints will be documented here as each phase adds routes.
+> **Mandatory Disclaimer:** *This is a screening aid, not a diagnosis.*
 
-## Base URL
-- Local development: `http://localhost:8000`
+## Base URL & Interactive Docs
+- **Local Base URL:** `http://localhost:8000`
+- **API Prefix:** `/api/v1`
+- **Swagger UI:** `http://localhost:8000/docs`
+- **OpenAPI JSON:** `http://localhost:8000/openapi.json`
+
+## Authentication
+All `/api/v1/*` endpoints (except `/auth/register` and `/auth/login`) require a Bearer JWT token in the `Authorization` header:
+```http
+Authorization: Bearer <access_token>
+```
+
+## Error Format
+All errors return a consistent JSON structure:
+```json
+{
+  "detail": "Error details...",
+  "error": {
+    "code": "HTTP_401 | VALIDATION_ERROR | ...",
+    "message": "Human-readable error summary"
+  }
+}
+```
+
+---
 
 ## Health Check
 
 ### `GET /health`
-Returns service health status and the mandatory screening disclaimer.
+Returns service status, environment, version, and screening disclaimer.
 
-**Response `200 OK`:**
-```json
-{
-  "status": "ok",
-  "app": "MedRisk AI",
-  "environment": "development",
-  "version": "0.1.0",
-  "disclaimer": "This is a screening aid, not a diagnosis."
-}
-```
+---
+
+## Authentication & Profile
+
+### `POST /api/v1/auth/register`
+Registers a new `patient` account and returns a JWT token + user profile.
+- **Body:** `name`, `email`, `password` (8–72 chars), optional `age`, `gender`, `height_cm`, `weight_kg`, `language` (`en`|`ta`).
+- **Responses:** `201 Created`, `409 Conflict` (duplicate email), `422 Unprocessable Entity`.
+
+### `POST /api/v1/auth/login`
+Authenticates email & password and returns a JWT token + user profile.
+- **Body:** `email`, `password`.
+- **Responses:** `200 OK`, `401 Unauthorized`.
+
+### `GET /api/v1/auth/me`
+Returns the authenticated user's profile.
+
+### `PUT /api/v1/users/me`
+Updates the authenticated user's `name`, `age`, `gender`, `height_cm`, `weight_kg`, or `language`.
+
+---
+
+## Screening Assessments & What-If
+
+### `POST /api/v1/assessments/predict`
+Validates biomarker inputs with realistic physiological ranges, hydrates missing `age`/`sex`/`bmi` from user profile if available, runs `ml_service.predict_all` + `recommendation.generate_preventive_plan`, saves an `Assessment`, logs an `AuditLog` entry, and returns the saved record (`201 Created`).
+- **Body:**
+  - `source`: `"manual"` | `"ocr"`
+  - `raw_values`: optional raw extracted key-value dictionary
+  - `verified_values`: validated biomarkers (`glucose`, `bmi`, `blood_pressure`, `age`, `sex`, `resting_bp`, `cholesterol`, `blood_urea`, `serum_creatinine`, `sodium`, `potassium`, `hemoglobin`, `total_bilirubin`, `direct_bilirubin`, `alkaline_phosphatase`, `sgpt`, `sgot`, `total_proteins`, `albumin`, etc.)
+  - `lifestyle`: `smoking`, `activity`, `diet_type` (`veg`|`non_veg`|`eggetarian`), `alcohol`, `family_history`
+  - `report_filename`: optional string
+
+### `POST /api/v1/assessments/whatif`
+Re-runs ML predictions using a stored `assessment_id` overlaid with `modified_values` **without saving** to the database (`saved: false`). Returns baseline vs new probability, percentage, risk level, delta, and `status` (`improved` | `worsened` | `same` | `new`).
+
+### `GET /api/v1/assessments`
+Lists assessments belonging exclusively to the logged-in user (newest first, supports `skip` and `limit`).
+
+### `GET /api/v1/assessments/{id}`
+Returns a single assessment owned by the logged-in user (`404` if missing or owned by another user).
+
+### `GET /api/v1/assessments/compare?a=ID&b=ID`
+Compares two user-owned assessments (`a` -> `b`), returning:
+- `disease_changes`: per-disease before/after probability, percentage, level, delta, and `status` (`improved` | `worsened` | `same`)
+- `lab_changes`: per-biomarker before/after value, numeric delta, percentage change, and `direction`
+
+### `DELETE /api/v1/assessments/{id}`
+Deletes a user-owned assessment (`404` if missing or owned by another user).
+
+---
+
+## Longitudinal Trends
+
+### `GET /api/v1/trends`
+Returns chronological time series for the logged-in user:
+- `assessments_count`
+- `risk_series`: per disease (`diabetes`, `heart`, `kidney`, `liver`) list of `{assessment_id, date, probability, percentage, level}`
+- `lab_series`: per biomarker list of `{assessment_id, date, value}`
+- `overall_summary`: earliest vs latest risk delta per disease
+
+---
+
+## Admin Endpoints (`role == "admin"` required)
+
+### `GET /api/v1/admin/stats`
+Returns `user_count`, `patient_count`, `admin_count`, `assessment_count`, `risk_distribution` (counts of Low/Moderate/High per disease), and `audit_log_count`.
+
+### `GET /api/v1/admin/users`
+Returns all registered users (without `hashed_password`) and their `assessment_count`.

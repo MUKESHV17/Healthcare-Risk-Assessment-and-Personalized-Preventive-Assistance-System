@@ -33,6 +33,7 @@ class Settings(BaseSettings):
 
     UPLOAD_DIR: str = "./uploads"
     ML_ARTIFACTS_DIR: str = "./ml/artifacts"
+    RATE_LIMIT_ENABLED: bool = True
 
     DISCLAIMER: str = "This is a screening aid, not a diagnosis."
 
