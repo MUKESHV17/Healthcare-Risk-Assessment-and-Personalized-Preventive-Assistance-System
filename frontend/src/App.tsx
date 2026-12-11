@@ -1,137 +1,151 @@
-import { useEffect, useState } from "react";
-import { Activity, FileUp, HeartPulse, ShieldAlert, Stethoscope } from "lucide-react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { fetchHealthStatus, type HealthStatusResponse } from "@/lib/api";
-
-const SCREENING_AREAS = [
-  {
-    title: "Diabetes Risk",
-    detail: "Blood sugar, HbA1c, BMI & metabolic screening",
-  },
-  {
-    title: "Heart Disease Risk",
-    detail: "Cholesterol, blood pressure & cardiac indicators",
-  },
-  {
-    title: "Kidney Disease Risk",
-    detail: "Creatinine, urea, albumin & filtration markers",
-  },
-  {
-    title: "Liver Disease Risk",
-    detail: "Bilirubin, SGOT/SGPT enzymes & protein balance",
-  },
-];
+import { ProtectedRoute } from "@/components/layout/ProtectedRoute";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { ThemeProvider } from "@/contexts/ThemeContext";
+import { ToastProvider } from "@/contexts/ToastContext";
+import { DashboardPage } from "@/pages/DashboardPage";
+import { FeaturePlaceholderPage } from "@/pages/FeaturePlaceholderPage";
+import { LandingPage } from "@/pages/LandingPage";
+import { LoginPage } from "@/pages/LoginPage";
+import { RegisterPage } from "@/pages/RegisterPage";
 
 export function App() {
-  const [health, setHealth] = useState<HealthStatusResponse | null>(null);
-  const [checking, setChecking] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const checkBackend = async () => {
-    setChecking(true);
-    setError(null);
-    try {
-      const data = await fetchHealthStatus();
-      setHealth(data);
-    } catch {
-      setError("Backend API offline (start uvicorn on port 8000)");
-    } finally {
-      setChecking(false);
-    }
-  };
-
-  useEffect(() => {
-    void checkBackend();
-  }, []);
-
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border bg-card">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <HeartPulse className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-lg font-bold tracking-tight">MedRisk AI</h1>
-              <p className="text-xs text-muted-foreground">
-                Preventive Health Screening Assistant
-              </p>
-            </div>
-          </div>
+    <ThemeProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
 
-          <Badge variant={health ? "default" : "secondary"}>
-            {health ? `API: ${health.status.toUpperCase()}` : "API: Checking..."}
-          </Badge>
-        </div>
-      </header>
+              <Route
+                path="/dashboard"
+                element={
+                  <ProtectedRoute>
+                    <DashboardPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/new-assessment"
+                element={
+                  <ProtectedRoute>
+                    <FeaturePlaceholderPage
+                      title="New Lab Screening"
+                      description="Upload a lab report (PDF/image) with OCR or enter biomarkers manually."
+                    />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/assessments/:id"
+                element={
+                  <ProtectedRoute>
+                    <FeaturePlaceholderPage
+                      title="Assessment Details & Preventive Plan"
+                      description="View your 4-disease gauges, SHAP explanations, Indian diet plan, and PDF export."
+                    />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/history"
+                element={
+                  <ProtectedRoute>
+                    <FeaturePlaceholderPage
+                      title="Screening History"
+                      description="Browse, inspect, or delete your past lab screenings."
+                    />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/trends"
+                element={
+                  <ProtectedRoute>
+                    <FeaturePlaceholderPage
+                      title="Longitudinal Health Trends"
+                      description="Track how your biomarkers and risk percentages change over time."
+                    />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/compare"
+                element={
+                  <ProtectedRoute>
+                    <FeaturePlaceholderPage
+                      title="Compare Two Reports"
+                      description="See side-by-side improved or worsened risks and lab changes."
+                    />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/whatif"
+                element={
+                  <ProtectedRoute>
+                    <FeaturePlaceholderPage
+                      title="Interactive What-If Simulator"
+                      description="Adjust biomarkers with sliders to preview real-time risk impact."
+                    />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/hospitals"
+                element={
+                  <ProtectedRoute>
+                    <FeaturePlaceholderPage
+                      title="Nearby Hospitals & Clinics"
+                      description="Find nearby care facilities by specialty via OpenStreetMap."
+                    />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/appointments"
+                element={
+                  <ProtectedRoute>
+                    <FeaturePlaceholderPage
+                      title="Demo Doctor Appointments"
+                      description="Sample booking flow with Demo – no real appointment is made badge."
+                    />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute>
+                    <FeaturePlaceholderPage
+                      title="Your Profile & Preferences"
+                      description="Update your age, gender, height, weight, and language preference."
+                    />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin"
+                element={
+                  <ProtectedRoute adminOnly>
+                    <FeaturePlaceholderPage
+                      title="Admin Analytics"
+                      description="System-wide usage counts and aggregate screening distribution."
+                    />
+                  </ProtectedRoute>
+                }
+              />
 
-      <main className="mx-auto max-w-5xl space-y-6 px-6 py-10">
-        <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 flex items-center gap-2.5">
-          <ShieldAlert className="h-4 w-4 shrink-0 text-amber-700" />
-          <span>
-            <strong>Important:</strong> This is a screening aid, not a diagnosis.
-            Always consult a qualified physician for medical decisions.
-          </span>
-        </div>
-
-        <section className="space-y-3">
-          <Badge variant="outline">Phase 1 — Foundation Ready</Badge>
-          <h2 className="text-3xl font-bold tracking-tight">
-            Understand your lab report in plain language.
-          </h2>
-          <p className="max-w-2xl text-muted-foreground">
-            Upload a lab report or enter biomarkers manually to estimate risk for
-            four chronic conditions, see SHAP-powered explanations, and receive a
-            personalized Indian-diet and preventive care plan.
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Button disabled>
-              <FileUp className="h-4 w-4" />
-              Upload Lab Report (Phase 3)
-            </Button>
-            <Button variant="outline" onClick={checkBackend} disabled={checking}>
-              <Activity className="h-4 w-4" />
-              {checking ? "Checking API..." : "Verify Backend Connection"}
-            </Button>
-          </div>
-          {error && <p className="text-sm text-destructive">{error}</p>}
-          {health && (
-            <p className="text-xs text-muted-foreground">
-              Connected to {health.app} v{health.version} ({health.environment})
-            </p>
-          )}
-        </section>
-
-        <section className="grid gap-4 sm:grid-cols-2">
-          {SCREENING_AREAS.map((area) => (
-            <Card key={area.title}>
-              <CardHeader className="pb-3">
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <Stethoscope className="h-4 w-4 text-primary" />
-                  {area.title}
-                </CardTitle>
-                <CardDescription>{area.detail}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <span className="text-xs text-muted-foreground">
-                  ML model &amp; SHAP explainer scheduled in Phase 2
-                </span>
-              </CardContent>
-            </Card>
-          ))}
-        </section>
-      </main>
-    </div>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </ToastProvider>
+    </ThemeProvider>
   );
 }
 

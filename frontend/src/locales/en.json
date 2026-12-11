@@ -1,0 +1,65 @@
+{
+  "app": {
+    "name": "MedRisk AI",
+    "tagline": "Preventive Health Screening",
+    "disclaimer": "This is a screening aid, not a diagnosis.",
+    "disclaimerDetail": "Always consult a qualified doctor before making medical decisions."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "newAssessment": "New Screening",
+    "history": "History",
+    "trends": "Trends",
+    "compare": "Compare",
+    "whatIf": "What-If Lab",
+    "hospitals": "Hospitals",
+    "appointments": "Appointments",
+    "profile": "Profile",
+    "admin": "Admin",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "getStarted": "Get Started"
+  },
+  "landing": {
+    "badge": "AI Screening + Plain-Language Prevention",
+    "heroTitle": "Understand your lab report. Know your risk. Know what to do next.",
+    "heroSubtitle": "Upload a lab report or enter numbers manually to screen for diabetes, heart, kidney, and liver risk—explained in simple everyday words with an Indian-food-friendly preventive plan.",
+    "startScreening": "Start Free Screening",
+    "demoLogin": "Try Demo Account",
+    "howItWorksTitle": "How MedRisk AI Works in 3 Simple Steps",
+    "step1Title": "1. Upload or Enter Values",
+    "step1Desc": "Drop a PDF or photo of your lab report—OCR reads the values and lets you verify every number.",
+    "step2Title": "2. See Clear Risk & Why",
+    "step2Desc": "Get color-coded Low, Moderate, or High risk percentages across 4 conditions with plain-language SHAP reasons.",
+    "step3Title": "3. Follow Your Preventive Plan",
+    "step3Desc": "Receive an Indian meal plan, safe exercise goals, retest timeline, nearby hospitals, and downloadable PDF.",
+    "featuresTitle": "Built for Clarity, Trust & Everyday Users",
+    "trustTitle": "Transparent Screening, Not a Diagnosis"
+  },
+  "auth": {
+    "loginTitle": "Welcome back to MedRisk AI",
+    "loginSubtitle": "Sign in to view your lab history, trends, and preventive plans.",
+    "registerTitle": "Create your MedRisk AI account",
+    "registerSubtitle": "Track your lab reports and get personalized preventive guidance.",
+    "email": "Email address",
+    "password": "Password",
+    "name": "Full name",
+    "age": "Age",
+    "gender": "Gender",
+    "signInBtn": "Sign In",
+    "registerBtn": "Create Account",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "useDemoBtn": "Fill Demo Patient (demo@medrisk.ai)"
+  },
+  "risk": {
+    "low": "Low Risk",
+    "moderate": "Moderate Risk",
+    "high": "High Risk"
+  },
+  "common": {
+    "loading": "Loading...",
+    "comingSoon": "Interactive workflow wired in the upcoming phase.",
+    "demoBadge": "Demo – no real appointment is made"
+  }
+}
