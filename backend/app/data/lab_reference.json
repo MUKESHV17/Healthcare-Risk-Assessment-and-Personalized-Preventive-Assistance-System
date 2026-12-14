@@ -53,6 +53,7 @@
         "glycosylated hemoglobin",
         "hba1c",
         "hbalc",
+        "hbaic",
         "hb a1c",
         "hb alc",
         "a1c"
@@ -161,7 +162,7 @@
       "normal_max": 1.3,
       "normal_range_text": "0.6 - 1.3 mg/dL",
       "valid_min": 0.1,
-      "valid_max": 80.0,
+      "valid_max": 15.0,
       "description_en": "A waste product your kidneys filter out of your blood. Higher levels mean your kidneys may be working harder.",
       "description_ta": "உங்கள் சிறுநீரகங்கள் இரத்தத்தில் இருந்து வடிகட்டும் கழிவுப் பொருள். அளவு அதிகரித்தால் சிறுநீரகச் செயல்பாட்டைக் கவனிக்க வேண்டும்.",
       "synonyms": [
@@ -541,6 +542,26 @@
       "unit_conversions": {
         "kg/m2": 1.0,
         "kg/m²": 1.0
+      }
+    },
+    "resting_heart_rate": {
+      "display_name": "Resting Heart Rate",
+      "display_name_ta": "ஓய்வு இதயத் துடிப்பு",
+      "standard_unit": "bpm",
+      "normal_min": 60.0,
+      "normal_max": 100.0,
+      "normal_range_text": "60 - 100 bpm",
+      "valid_min": 30.0,
+      "valid_max": 220.0,
+      "description_en": "Number of heartbeats per minute while calm and at rest.",
+      "description_ta": "ஓய்வில் இருக்கும்போது நிமிடத்திற்கு இதயம் துடிக்கும் எண்ணிக்கை.",
+      "synonyms": [
+        "resting heart rate",
+        "pulse rate",
+        "heart rate"
+      ],
+      "unit_conversions": {
+        "bpm": 1.0
       }
     }
   }

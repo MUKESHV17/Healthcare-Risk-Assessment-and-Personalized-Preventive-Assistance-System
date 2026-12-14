@@ -119,7 +119,7 @@ export const BIOMARKER_SPECS: BiomarkerFieldSpec[] = [
     normalMin: 0.6,
     normalMax: 1.3,
     min: 0.1,
-    max: 80,
+    max: 15,
     step: 0.1,
     tooltip: "A waste product your kidneys filter out of your blood.",
     group: "kidney",

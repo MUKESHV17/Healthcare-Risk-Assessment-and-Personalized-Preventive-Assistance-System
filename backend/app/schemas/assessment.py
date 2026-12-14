@@ -126,6 +126,12 @@ class BiomarkerValues(BaseModel):
         le=230,
         description="Maximum heart rate in bpm (realistic range: 40 - 230).",
     )
+    resting_heart_rate: float | None = Field(
+        default=None,
+        ge=30,
+        le=220,
+        description="Resting heart rate in bpm (realistic range: 30 - 220).",
+    )
 
     # Kidney markers
     blood_urea: float | None = Field(
@@ -137,8 +143,8 @@ class BiomarkerValues(BaseModel):
     serum_creatinine: float | None = Field(
         default=None,
         ge=0.1,
-        le=80.0,
-        description="Serum creatinine in mg/dL (realistic range: 0.1 - 80).",
+        le=15.0,
+        description="Serum creatinine in mg/dL (realistic range: 0.1 - 15.0).",
     )
     sodium: float | None = Field(
         default=None,

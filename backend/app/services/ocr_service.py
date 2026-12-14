@@ -29,7 +29,7 @@ LAB_REFERENCE_PATH = BACKEND_DIR / "app" / "data" / "lab_reference.json"
 
 # Recognized units sorted longest-first for regex matching
 UNIT_PATTERN = re.compile(
-    r"(mg/dl|mg%|mmol/l|umol/l|µmol/l|meq/l|gm/dl|g/dl|g%|g/l|iu/l|u/l|kg/m2|kg/m²|mmhg|%)",
+    r"(mg/dl|mg%|mmol/l|umol/l|µmol/l|meq/l|gm/dl|g/dl|g%|g/l|iu/l|u/l|kg/m2|kg/m²|mmhg|bpm|%)",
     re.IGNORECASE,
 )
 BP_PAIR_PATTERN = re.compile(r"\b(\d{2,3})\s*/\s*(\d{2,3})\b")
@@ -96,27 +96,22 @@ def preprocess_image(image_bgr: np.ndarray) -> np.ndarray:
     Steps:
     1. Grayscale conversion
     2. Bicubic upscaling if width < 1400px
-    3. Illumination normalization (reduces shadows/gradients)
-    4. Denoising
-    5. Deskewing via projection-profile optimization
-    6. Adaptive thresholding (softened with clean Otsu fallback)
+    3. Mild denoising preserving thin digits/decimals
+    4. Deskewing via projection-profile optimization
+    5. Clean Otsu thresholding (avoids table row-shading artifacts)
     """
     if image_bgr.ndim == 3:
         gray = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2GRAY)
     else:
         gray = image_bgr.copy()
 
-    h, w = gray.shape[:2]
+    _, w = gray.shape[:2]
     if w < 1400:
         scale = max(1.5, 1600.0 / max(w, 1))
         gray = cv2.resize(gray, (0, 0), fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
 
-    # Normalize uneven background lighting while keeping text crisp
-    bg = cv2.GaussianBlur(gray, (55, 55), 0)
-    normalized = cv2.divide(gray, bg, scale=255)
-
-    # Mild denoising preserving thin digits/decimals
-    denoised = cv2.fastNlMeansDenoising(normalized, None, h=7, templateWindowSize=7, searchWindowSize=21)
+    # Mild denoising preserving thin digits/decimals and table grid spacing
+    denoised = cv2.fastNlMeansDenoising(gray, None, h=6, templateWindowSize=7, searchWindowSize=21)
 
     # Binary foreground estimate for skew detection
     _, binary_inv = cv2.threshold(denoised, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
@@ -133,48 +128,42 @@ def preprocess_image(image_bgr: np.ndarray) -> np.ndarray:
             borderMode=cv2.BORDER_REPLICATE,
         )
 
-    # Adaptive threshold produces clean high-contrast text on noisy scans
-    adaptive = cv2.adaptiveThreshold(
-        denoised,
-        255,
-        cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
-        cv2.THRESH_BINARY,
-        31,
-        11,
-    )
-    return adaptive
+    # Clean Otsu threshold keeps table text crisp without magnifying shaded row backgrounds
+    _, clean_bin = cv2.threshold(denoised, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    return clean_bin
 
 
 def _ocr_image_lines(image_bgr: np.ndarray) -> list[tuple[str, float]]:
     """Run OpenCV preprocessing + pytesseract and return (line_text, confidence 0..1)."""
     processed = preprocess_image(image_bgr)
-    data = pytesseract.image_to_data(
-        processed,
-        output_type=Output.DICT,
-        config="--psm 6",
-    )
-
-    lines_words: dict[tuple[int, int, int], list[tuple[str, float]]] = {}
-    n_items = len(data["text"])
-    for idx in range(n_items):
-        word = str(data["text"][idx]).strip()
-        if not word:
-            continue
-        conf_raw = float(data["conf"][idx])
-        conf = max(0.0, min(1.0, conf_raw / 100.0)) if conf_raw >= 0 else 0.5
-        key = (
-            int(data["block_num"][idx]),
-            int(data["par_num"][idx]),
-            int(data["line_num"][idx]),
-        )
-        lines_words.setdefault(key, []).append((word, conf))
-
     results: list[tuple[str, float]] = []
-    for key in sorted(lines_words.keys()):
-        words_confs = lines_words[key]
-        line_text = " ".join(w for w, _ in words_confs)
-        avg_conf = sum(c for _, c in words_confs) / max(len(words_confs), 1)
-        results.append((line_text, round(avg_conf, 3)))
+    for psm_cfg in ("--psm 4", "--psm 6"):
+        data = pytesseract.image_to_data(
+            processed,
+            output_type=Output.DICT,
+            config=psm_cfg,
+        )
+
+        lines_words: dict[tuple[int, int, int], list[tuple[str, float]]] = {}
+        n_items = len(data["text"])
+        for idx in range(n_items):
+            word = str(data["text"][idx]).strip()
+            if not word:
+                continue
+            conf_raw = float(data["conf"][idx])
+            conf = max(0.0, min(1.0, conf_raw / 100.0)) if conf_raw >= 0 else 0.5
+            key = (
+                int(data["block_num"][idx]),
+                int(data["par_num"][idx]),
+                int(data["line_num"][idx]),
+            )
+            lines_words.setdefault(key, []).append((word, conf))
+
+        for key in sorted(lines_words.keys()):
+            words_confs = lines_words[key]
+            line_text = " ".join(w for w, _ in words_confs)
+            avg_conf = sum(c for _, c in words_confs) / max(len(words_confs), 1)
+            results.append((line_text, round(avg_conf, 3)))
     return results
 
 
@@ -251,12 +240,24 @@ def _parse_lines(lines_with_conf: list[tuple[str, float]]) -> list[dict[str, Any
         if lower_line.startswith(("test name", "patient:", "ref id")):
             continue
 
+        # Collect all non-overlapping synonym matches left-to-right so two-column rows parse both columns
+        line_matches: list[tuple[int, int, str]] = []
+        used_spans: list[tuple[int, int]] = []
         for canonical, _, pattern in patterns:
-            match = pattern.search(line_text)
-            if not match:
-                continue
+            for match in pattern.finditer(line_text):
+                start, end = match.start(), match.end()
+                if any(not (end <= us or start >= ue) for us, ue in used_spans):
+                    continue
+                used_spans.append((start, end))
+                line_matches.append((start, end, canonical))
 
-            tail = line_text[match.end() :]
+        line_matches.sort(key=lambda item: item[0])
+
+        for idx, (_, end, canonical) in enumerate(line_matches):
+            next_start = (
+                line_matches[idx + 1][0] if idx + 1 < len(line_matches) else len(line_text)
+            )
+            tail = line_text[end:next_start]
 
             # Special handling for combined blood pressure e.g. "142/88 mmHg"
             if canonical == "resting_bp":
@@ -265,7 +266,7 @@ def _parse_lines(lines_with_conf: list[tuple[str, float]]) -> list[dict[str, Any
                     sys_val = float(bp_match.group(1))
                     dia_val = float(bp_match.group(2))
                     for bp_key, bp_val in (("resting_bp", sys_val), ("blood_pressure", dia_val)):
-                        if bp_key in extracted_by_name:
+                        if bp_key in extracted_by_name and extracted_by_name[bp_key]["confidence"] >= line_conf:
                             continue
                         bp_spec = labs_ref[bp_key]
                         in_valid = bp_spec["valid_min"] <= bp_val <= bp_spec["valid_max"]
@@ -281,11 +282,11 @@ def _parse_lines(lines_with_conf: list[tuple[str, float]]) -> list[dict[str, Any
                             "is_abnormal": is_abnormal,
                             "normal_range": bp_spec["normal_range_text"],
                         }
-                    break
+                    continue
 
             # Skip if this field was already parsed with higher confidence
             if canonical in extracted_by_name and extracted_by_name[canonical]["confidence"] >= line_conf:
-                break
+                continue
 
             num_match = NUMBER_PATTERN.search(tail)
             if not num_match:
@@ -317,7 +318,6 @@ def _parse_lines(lines_with_conf: list[tuple[str, float]]) -> list[dict[str, Any
                 "is_abnormal": is_abnormal,
                 "normal_range": spec["normal_range_text"],
             }
-            break
 
     return list(extracted_by_name.values())
 
