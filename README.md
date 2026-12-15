@@ -239,6 +239,7 @@ npm run build
 - [Architecture Diagrams](docs/ARCHITECTURE.md)
 - [REST API Reference](docs/API.md)
 - [ML Feature Selection](docs/ML_FEATURES.md) & [Model Evaluation Report](docs/MODEL_REPORT.md)
+- [Research Base Papers & Literature Study](docs/research_papers/README.md)
 - [OCR Accuracy Evaluation](docs/OCR_EVALUATION.md)
 - [Preventive Guideline Sources](docs/RECOMMENDATION_SOURCES.md)
 - [Competitor Comparison](docs/COMPARISON.md)
