@@ -238,7 +238,7 @@ npm run build
 ## Additional Documentation
 - [Architecture Diagrams](docs/ARCHITECTURE.md)
 - [REST API Reference](docs/API.md)
-- [ML Feature Selection](docs/ML_FEATURES.md) & [Model Evaluation Report](docs/MODEL_REPORT.md)
+- [ML Feature Selection](docs/ML_FEATURES.md), [Model Evaluation Report](docs/MODEL_REPORT.md) & [ML Pipeline Viva Guide (PDF)](docs/MedRisk_AI_ML_Pipeline_Viva_Guide.pdf)
 - [Research Base Papers & Literature Study](docs/research_papers/README.md)
 - [OCR Accuracy Evaluation](docs/OCR_EVALUATION.md)
 - [Preventive Guideline Sources](docs/RECOMMENDATION_SOURCES.md)
